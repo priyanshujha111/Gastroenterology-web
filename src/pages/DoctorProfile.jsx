@@ -14,7 +14,7 @@ export default function DoctorProfile() {
 
   return (
     <>
-      <title>{`${name} | Faculty | GastroenterologyNow`}</title>
+      <title>{`${name} | Faculty | MGA Gastroenterology`}</title>
       <meta name="description" content={`${name}: ${qualification}. ${focus}.`} />
 
       <section className="bg-support/60">

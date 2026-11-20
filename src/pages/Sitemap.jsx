@@ -128,7 +128,7 @@ export default function Sitemap() {
 
   return (
     <>
-      <title>Sitemap | GastroenterologyNow</title>
+      <title>Sitemap | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Every page on GastroenterologyNow by Medical Global Academy: courses, doctors, support and legal pages."

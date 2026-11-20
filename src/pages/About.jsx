@@ -150,6 +150,13 @@ const missionVision = [
   },
 ]
 
+// Who Can Apply: eligible degree holders, grouped by category.
+const eligibilityGroups = [
+  { label: 'NMC', degrees: ['MBBS', 'MD', 'MS', 'DGO', 'DCH', 'DNB', 'DM', 'MCh'] },
+  { label: 'AYUSH', degrees: ['BAMS', 'BHMS', 'BUMS'] },
+  { label: 'Dental', degrees: ['BDS', 'MDS'] },
+]
+
 export default function About() {
   const { status, courses, error, retry } = useGastroCourses()
   const { counts } = useCourseCounts()
@@ -157,7 +164,7 @@ export default function About() {
 
   return (
     <>
-      <title>About | GastroenterologyNow by Medical Global Academy</title>
+      <title>About Us | MGA Gastroenterology</title>
       <meta
         name="description"
         content="About Medical Global Academy: CPD & ACTD accredited PG Diplomas, Fellowships and Certificates, including Gastroenterology programmes with flexible learning for working doctors."
@@ -203,7 +210,7 @@ export default function About() {
               <p className="text-lg leading-relaxed text-text md:text-xl">
                 Medical Global Academy (MGA) is an online medical education platform designed for practising doctors who
                 want to continue learning while managing their professional responsibilities. Active since 2020, MGA
-                offers professional courses and fellowships for post-MBBS doctors, helping them upskill and advance
+                offers professional courses and fellowships for eligible medical professionals, helping them upskill and advance
                 their careers. Every programme is{' '}
                 <strong className="font-semibold text-primary">CPD &amp; ACTD accredited</strong>.
               </p>
@@ -421,6 +428,39 @@ export default function About() {
             </ul>
           </Reveal>
         </div>
+      </section>
+
+      {/* 7b ── Who Can Apply: one white card; the three degree categories as small cards inside it,
+             closing note below. 375px: categories stacked · 768px+: three side by side. */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+        <Reveal className="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
+          <SectionHeading eyebrow="Eligibility" title={<>Who Can <strong>Apply</strong></>} />
+
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {eligibilityGroups.map((g) => (
+              <li key={g.label} className="min-w-0 rounded-2xl bg-support/60 p-5 ring-1 ring-primary/10">
+                <h3 className="text-xs font-semibold tracking-[0.18em] text-primary-dark uppercase">{g.label}</h3>
+                <ul aria-label={`${g.label} degrees`} className="mt-4 flex flex-wrap gap-2">
+                  {g.degrees.map((d) => (
+                    <li
+                      key={d}
+                      className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-secondary shadow-soft ring-1 ring-primary/10"
+                    >
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-8 flex items-center gap-3 border-t border-primary/10 pt-6 text-base font-medium text-text">
+            <span aria-hidden="true" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <Icon path={icons.check} className="h-4 w-4" />
+            </span>
+            No NEET-PG or entrance exam required.
+          </p>
+        </Reveal>
       </section>
 
       {/* 8 ── How it works: the same pathway pattern as Home.jsx section 7 (pathwayNodes / pathwayConnectors),

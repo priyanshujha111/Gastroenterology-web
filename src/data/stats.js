@@ -1,6 +1,6 @@
 /* ============================================================================
- * Stats: the single shared source for every stat strip
- * (rendered by components/StatStrip.jsx on Home and About).
+ * Stats: the single source for the stat strip
+ * (rendered by components/StatStrip.jsx on the About page).
  *
  * CONFIRMED figures supplied by MGA; STATS_ARE_PLACEHOLDERS is off, so no
  * "placeholder" tag is shown. Set it back to true if any figure needs

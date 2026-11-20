@@ -60,7 +60,7 @@ export default function Courses() {
 
   return (
     <>
-      <title>Gastroenterology Courses | GastroenterologyNow by MGA</title>
+      <title>Gastroenterology Courses | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Explore Gastroenterology certificate, fellowship and PG diploma programmes for doctors from Medical Global Academy."

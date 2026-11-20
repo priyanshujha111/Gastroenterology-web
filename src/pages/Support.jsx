@@ -131,7 +131,7 @@ export default function Support() {
 
   return (
     <>
-      <title>Support | GastroenterologyNow by Medical Global Academy</title>
+      <title>Support | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Get help with the Medical Global Academy app: account access, enrolment, courses, live classes, payments, certificates and account deletion."

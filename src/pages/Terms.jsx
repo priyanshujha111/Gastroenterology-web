@@ -138,7 +138,7 @@ const sections = [
 export default function Terms() {
   return (
     <>
-      <title>Terms &amp; Conditions | GastroenterologyNow</title>
+      <title>Terms &amp; Conditions | MGA Gastroenterology</title>
       <meta
         name="description"
         content="The terms and conditions for using the Medical Global Academy website and enrolling in its courses."

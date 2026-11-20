@@ -260,7 +260,7 @@ const sections = [
 export default function PrivacyPolicy() {
   return (
     <>
-      <title>Privacy Policy | GastroenterologyNow</title>
+      <title>Privacy Policy | MGA Gastroenterology</title>
       <meta
         name="description"
         content="How Medical Global Academy collects, uses, stores and shares your information across its websites and mobile app."

@@ -310,7 +310,7 @@ export default function Home() {
 
   return (
     <>
-      <title>GastroenterologyNow | Gastroenterology Fellowship & Courses by MGA</title>
+      <title>Gastroenterology Fellowship & Courses | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Gastroenterology fellowship and course programmes from Medical Global Academy, taught by practising specialists."

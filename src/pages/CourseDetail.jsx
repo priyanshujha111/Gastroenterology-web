@@ -106,7 +106,7 @@ function CourseDetailView({ course }) {
 
   return (
     <>
-      <title>{`${course.name} | GastroenterologyNow by MGA`}</title>
+      <title>{`${course.name} | MGA Gastroenterology`}</title>
       <meta name="description" content={shortSummary(course.description, 155)} />
 
       {/* ── Hero ── */}

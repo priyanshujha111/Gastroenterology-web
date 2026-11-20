@@ -95,7 +95,7 @@ const sections = [
 export default function RefundPolicy() {
   return (
     <>
-      <title>Refund &amp; Cancellation Policy | GastroenterologyNow</title>
+      <title>Refund &amp; Cancellation Policy | MGA Gastroenterology</title>
       <meta
         name="description"
         content="The refund and cancellation policy for Medical Global Academy courses: course cancellations, duplicate payments, exceptions and refund processing times."
