@@ -5,12 +5,12 @@ import Breadcrumb from '../components/Breadcrumb.jsx'
 import StatStrip from '../components/StatStrip.jsx'
 import { RibbonTrace, RibbonPattern } from '../components/RibbonArt.jsx'
 import CourseFeedState from '../components/CourseFeedState.jsx'
+import GlanceStats from '../components/GlanceStats.jsx'
 import { staggerDelay } from '../hooks/useReveal.js'
-import { useGastroCourses } from '../api/lms.js'
+import { useGastroCourses, useCourseCounts, FALLBACK_COURSE_COUNTS } from '../api/lms.js'
 import {
   specialties,
   specialtyIcons,
-  offerings,
   recognitions,
   approach,
   learningModes,
@@ -152,6 +152,8 @@ const missionVision = [
 
 export default function About() {
   const { status, courses, error, retry } = useGastroCourses()
+  const { counts } = useCourseCounts()
+  const totalPrograms = (counts ?? FALLBACK_COURSE_COUNTS).total
 
   return (
     <>
@@ -242,32 +244,10 @@ export default function About() {
             </Link>
           </Reveal>
 
-          <ul className="grid min-w-0 gap-5 md:grid-cols-3 md:gap-6">
-            {offerings.map((item, i) => (
-              <Reveal as="li" key={item.title} delay={staggerDelay(i)} className="h-full min-w-0">
-                <Link
-                  to="/courses"
-                  className={`group flex h-full flex-col rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
-                >
-                  {/* flex-wrap: at 1024px a card is ~140px inside, so the pill drops under the icon instead of overflowing. */}
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <IconTile path={item.icon} />
-                    {/* Amber pill with navy text: 7.11:1. */}
-                    {item.badge && (
-                      <span className="rounded-full bg-gold-light px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide whitespace-nowrap text-secondary uppercase">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-5 font-display text-lg leading-snug font-semibold text-primary">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text/75">{item.line}</p>
-                  {item.count && (
-                    <p className="mt-auto pt-5 text-xs font-semibold tracking-wider text-secondary uppercase">{item.count}</p>
-                  )}
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
+          {/* Live "MGA at a Glance" counts from the LMS (replaces the old static offering cards). */}
+          <Reveal delay={100} className="min-w-0">
+            <GlanceStats />
+          </Reveal>
         </div>
       </section>
 
@@ -282,7 +262,7 @@ export default function About() {
           <Reveal className="min-w-0">
             <SectionHeading eyebrow="Specialties" title={<>Gastroenterology <strong>and More</strong></>} />
             <p className="mt-6 text-base leading-relaxed text-text/75 md:text-lg">
-              Our course catalog spans 300+ programs covering specialties such as {specialties.join(', ')}, and many
+              Our course catalog spans {totalPrograms}+ programs covering specialties such as {specialties.join(', ')}, and many
               more. Here, our focus is Gastroenterology: programmes for doctors who want to understand digestive and
               liver disease more deeply and manage it with greater confidence.
             </p>

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import CourseFeedState from '../components/CourseFeedState.jsx'
 import CTASection from '../components/CTASection.jsx'
@@ -8,12 +8,55 @@ import { COUNSELLOR_PHONE_DISPLAY, useCourseList } from '../api/courseList.js'
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
+// Fixed tabs. `type` is the exact API value; `label` is what visitors see.
+const TYPE_TABS = [
+  { type: 'All', label: 'All' },
+  { type: 'Fellowship', label: 'Fellowship' },
+  { type: 'Certificate', label: 'Certificate' },
+  { type: 'Pg Diploma', label: 'PG Diploma' },
+]
+const SEARCH_DEBOUNCE_MS = 180
+const sameType = (a = '', b = '') => a.trim().toLowerCase() === b.trim().toLowerCase()
+
 export default function Courses() {
   const { status, courses, error, retry } = useCourseList()
-  const [activeType, setActiveType] = useState('All')
+  const [searchParams, setSearchParams] = useSearchParams()
+  // Active tab lives in the URL (?type=Fellowship), so the footer's "Courses types" links open the right tab.
+  const activeType = TYPE_TABS.find((t) => sameType(t.type, searchParams.get('type') ?? ''))?.type ?? 'All'
+  const setActiveType = (type) => setSearchParams(type === 'All' ? {} : { type }, { replace: true })
 
-  const types = useMemo(() => ['All', ...new Set(courses.map((c) => c.type).filter(Boolean))], [courses])
-  const visible = activeType === 'All' ? courses : courses.filter((c) => c.type === activeType)
+  const [query, setQuery] = useState('')
+  const [debouncedQuery, setDebouncedQuery] = useState('')
+  useEffect(() => {
+    const id = setTimeout(() => setDebouncedQuery(query.trim()), SEARCH_DEBOUNCE_MS)
+    return () => clearTimeout(id)
+  }, [query])
+
+  // Tab counts are per type over the whole list (not narrowed by the search).
+  const typeCounts = useMemo(() => {
+    const counts = { All: courses.length }
+    for (const { type } of TYPE_TABS.slice(1)) counts[type] = courses.filter((c) => sameType(c.type, type)).length
+    return counts
+  }, [courses])
+
+  const visible = useMemo(() => {
+    const q = debouncedQuery.toLowerCase()
+    return courses.filter(
+      (c) =>
+        (activeType === 'All' || sameType(c.type, activeType)) &&
+        (!q || (c.name || '').toLowerCase().includes(q)),
+    )
+  }, [courses, activeType, debouncedQuery])
+
+  const clearSearch = () => {
+    setQuery('')
+    setDebouncedQuery('')
+  }
+  const clearAll = () => {
+    clearSearch()
+    setActiveType('All')
+  }
+  const activeLabel = TYPE_TABS.find((t) => t.type === activeType)?.label
 
   return (
     <>
@@ -48,39 +91,96 @@ export default function Courses() {
             <CourseFeedState status={status} error={error} onRetry={retry} />
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div role="group" aria-label="Filter by programme type" className="flex flex-wrap gap-2">
-                  {types.map((t) => {
-                    const active = t === activeType
+              {/* Tabs + search. Phones: tabs scroll sideways in one row, search full width below.
+                  640px+: tabs wrap. 1024px+: tabs left, search right. */}
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div
+                  role="group"
+                  aria-label="Filter by programme type"
+                  className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0 [&::-webkit-scrollbar]:hidden"
+                >
+                  {TYPE_TABS.map(({ type, label }) => {
+                    const active = type === activeType
+                    const count = typeCounts[type] ?? 0
                     return (
                       <button
-                        key={t}
+                        key={type}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setActiveType(t)}
-                        className={`h-10 rounded-full px-5 text-sm font-semibold transition ${focusRing} ${
+                        disabled={type !== 'All' && count === 0}
+                        onClick={() => setActiveType(type)}
+                        className={`h-10 shrink-0 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50 ${focusRing} ${
                           active
                             ? 'bg-primary text-white shadow-soft'
                             : 'bg-white text-secondary ring-1 ring-primary/15 hover:bg-[#F4FBFA]'
                         }`}
                       >
-                        {t}
+                        {label} <span className={`font-medium ${active ? 'text-white/80' : 'text-text/60'}`}>({count})</span>
                       </button>
                     )
                   })}
                 </div>
-                <p className="text-sm text-text/70">
-                  {visible.length} {visible.length === 1 ? 'programme' : 'programmes'}
-                </p>
+
+                <div className="relative w-full lg:w-80">
+                  <label htmlFor="course-search" className="sr-only">
+                    Search courses by name
+                  </label>
+                  <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-text/50" />
+                  <input
+                    id="course-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search courses, e.g. endoscopy"
+                    autoComplete="off"
+                    enterKeyHint="search"
+                    className="h-11 w-full rounded-full bg-white pr-11 pl-11 text-base text-text shadow-soft ring-1 ring-primary/15 transition placeholder:text-text/50 focus:ring-2 focus:ring-primary focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:appearance-none"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={clearSearch}
+                      aria-label="Clear search"
+                      className={`absolute top-1/2 right-1.5 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-text/60 transition hover:bg-[#F4FBFA] hover:text-text ${focusRing}`}
+                    >
+                      <CloseIcon />
+                    </button>
+                  )}
+                </div>
               </div>
 
-              <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                {visible.map((course) => (
-                  <li key={course.id ?? course.slug}>
-                    <CourseListCard course={course} />
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-4 text-sm text-text/70" aria-live="polite">
+                {visible.length} {visible.length === 1 ? 'programme' : 'programmes'}
+                {debouncedQuery && <> matching &ldquo;{debouncedQuery}&rdquo;</>}
+              </p>
+
+              {visible.length > 0 ? (
+                <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                  {visible.map((course) => (
+                    <li key={course.id ?? course.slug}>
+                      <CourseListCard course={course} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-6 flex flex-col items-center rounded-2xl bg-white px-6 py-14 text-center shadow-soft ring-1 ring-black/5">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <SearchIcon className="h-5 w-5" />
+                  </span>
+                  <h2 className="mt-4 text-lg font-bold text-[#0B1F3A]">No courses found</h2>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-text/70">
+                    No {activeType === 'All' ? '' : `${activeLabel} `}courses match &ldquo;{debouncedQuery}&rdquo;. Try a
+                    different word, or clear the search and filters.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className={`mt-6 h-10 rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-soft transition hover:bg-primary-dark ${focusRing}`}
+                  >
+                    Clear search and filters
+                  </button>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -93,6 +193,23 @@ export default function Courses() {
         compact
       />
     </>
+  )
+}
+
+function SearchIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
   )
 }
 

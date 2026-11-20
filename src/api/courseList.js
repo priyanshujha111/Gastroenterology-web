@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
+import { COURSE_API_URL, fetchAllCourses } from './courseFeed.js'
 
-export const COURSE_API_URL =
-  import.meta.env.VITE_COURSE_API_URL || 'https://24x7.medicalglobalacademy.com/api/course-list'
+export { COURSE_API_URL }
 
 const API_ORIGIN = new URL(COURSE_API_URL, 'https://24x7.medicalglobalacademy.com').origin
 
@@ -94,13 +94,8 @@ function loadCourses(force = false) {
   if (!force && cache) return Promise.resolve(cache)
   if (!force && inflight) return inflight
 
-  inflight = fetch(COURSE_API_URL, { headers: { Accept: 'application/json' } })
-    .then((res) => {
-      if (!res.ok) throw new Error(`Course API returned HTTP ${res.status}`)
-      return res.json()
-    })
-    .then((data) => {
-      const list = Array.isArray(data) ? data : data?.data || data?.courses || []
+  inflight = fetchAllCourses(force)
+    .then((list) => {
       const courses = list.filter(matchesGastroenterology).map(mapCourse)
       if (import.meta.env.DEV) {
         console.info(`[courses] total: ${list.length}, matched Gastroenterology: ${courses.length}`)
