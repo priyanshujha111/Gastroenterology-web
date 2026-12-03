@@ -1,47 +1,25 @@
 // src/components/Footer.jsx
 import { Link } from 'react-router-dom'
 import Placeholder from './Placeholder.jsx'
+import {
+  COUNSELLOR_PHONE_DISPLAY as PHONE_DISPLAY,
+  COUNSELLOR_PHONE_HREF as PHONE_HREF,
+  SOCIAL_LINKS,
+  SUPPORT_EMAIL as EMAIL,
+} from '../data/contact.js'
 
 // Read once at load (not during render) for the copyright line
 const YEAR = new Date().getFullYear()
 
-// Khali ('') rahe to placeholder dikhega.
-const EMAIL = 'support@medicalglobalacademy.com'
-const PHONE_DISPLAY = '+91 9289994218'
-const PHONE_HREF = 'tel:+919289994218'
-
-const socials = [
-  {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/medicalglobalacademy/',
-    color: '#f472b6',
-    icon: 'instagram',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/medical-global-academy/posts/?feedView=all',
-    color: '#60a5fa',
-    icon: 'linkedin',
-  },
-  {
-    label: 'X',
-    href: 'https://x.com/MGA_Courses',
-    color: '#ffffff',
-    icon: 'x',
-  },
-  {
-    label: 'YouTube',
-    href: 'https://www.youtube.com/@MedicalGlobalAcademy',
-    color: '#f87171',
-    icon: 'youtube',
-  },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/medicalglobalacademy1',
-    color: '#60a5fa',
-    icon: 'facebook',
-  },
-]
+// Brand tint per network, on the navy footer only. Links/labels come from data/contact.js.
+const SOCIAL_COLORS = {
+  instagram: '#f472b6',
+  linkedin: '#60a5fa',
+  x: '#ffffff',
+  youtube: '#f87171',
+  facebook: '#60a5fa',
+}
+const socials = SOCIAL_LINKS.map((s) => ({ ...s, color: SOCIAL_COLORS[s.icon] }))
 
 // TODO: routes apne router ke hisaab se check kar lena (about/courses/doctors pehle se hain)
 const linkGroups = [
@@ -52,6 +30,7 @@ const linkGroups = [
       { to: '/about', label: 'About' },
       { to: '/courses', label: 'Courses' },
       { to: '/doctors', label: 'Doctors' },
+      { to: '/hospitals', label: 'Hospitals' },
       { href: 'https://medicalglobalacademy.com/courses', label: 'MGA All Courses' },
     ],
   },
@@ -67,6 +46,7 @@ const linkGroups = [
     heading: 'Company',
     links: [
       { to: '/about', label: 'About us' },
+      { to: '/contact', label: 'Contact us' },
       { to: '/support', label: 'Support' },
       { to: '/privacy-policy', label: 'Privacy policy' },
       { to: '/terms', label: 'Terms & Conditions' },
@@ -143,7 +123,7 @@ function PlusMark({ className = '' }) {
   )
 }
 
-function SocialIcon({ name }) {
+export function SocialIcon({ name }) {
   switch (name) {
     case 'instagram':
       return (

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { COUNSELLOR_WHATSAPP } from '../api/courseList.js'
+import { COUNSELLOR_WHATSAPP } from '../data/contact.js'
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
@@ -12,14 +12,18 @@ const inputClass =
  * APPLY FORM
  * No lead-capture API is known yet, so submitting opens WhatsApp with the details
  * pre-filled for the counsellor. TODO: replace onSubmit with a POST to your lead API.
+ *
+ * `courseOptions` (optional, array of course names): shows a programme dropdown
+ * instead of the read-only field; `course.name` is then the default choice.
  * ========================================================================== */
-export function ApplyForm({ course, onSubmitted }) {
+export function ApplyForm({ course, courseOptions, onSubmitted, submitLabel = 'Submit application' }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
     phone: '',
     country: 'India',
     qualification: '',
+    programme: course.name,
   })
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
@@ -27,7 +31,7 @@ export function ApplyForm({ course, onSubmitted }) {
   const onSubmit = (e) => {
     e.preventDefault()
     const message = [
-      `Hello MGA, I would like to apply for "${course.name}".`,
+      `Hello MGA, I would like to apply for "${form.programme}".`,
       `Name: ${form.name}`,
       `Email: ${form.email}`,
       `Mobile: ${form.phone}`,
@@ -62,7 +66,18 @@ export function ApplyForm({ course, onSubmitted }) {
       </label>
       <label className="block text-sm font-semibold text-secondary">
         Course programme
-        <input readOnly value={course.name} className={`${inputClass} bg-[#F4FBFA] text-text/70`} />
+        {courseOptions?.length ? (
+          <select value={form.programme} onChange={set('programme')} className={inputClass}>
+            <option value={course.name}>{course.name}</option>
+            {courseOptions
+              .filter((n) => n !== course.name)
+              .map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+          </select>
+        ) : (
+          <input readOnly value={course.name} className={`${inputClass} bg-[#F4FBFA] text-text/70`} />
+        )}
       </label>
       <label className="block text-sm font-semibold text-secondary">
         Highest qualification *
@@ -78,7 +93,7 @@ export function ApplyForm({ course, onSubmitted }) {
         type="submit"
         className={`mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-6 font-semibold text-white shadow-lg shadow-primary/25 transition duration-300 ease-out hover:-translate-y-0.5 hover:from-[#0FA796] hover:to-[#0B6E75] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
       >
-        Submit application <span aria-hidden="true">→</span>
+        {submitLabel} <span aria-hidden="true">→</span>
       </button>
       <p className="text-xs text-text/60">Submitting opens WhatsApp with your details ready to send to our counsellor.</p>
     </form>

@@ -1,9 +1,9 @@
 import LegalPage from '../components/LegalPage.jsx'
+import { SUPPORT_EMAIL as EMAIL } from '../data/contact.js'
 
 // TODO: jab bhi terms update hon, ye date badalna. Page ke top par dikhti hai.
 const LAST_UPDATED = 'September 25, 2026'
 
-const EMAIL = 'support@medicalglobalacademy.com'
 const WEBSITE = 'medicalglobalacademy.com'
 
 /* ============================================================================

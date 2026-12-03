@@ -1,9 +1,9 @@
 import LegalPage from '../components/LegalPage.jsx'
+import { SUPPORT_EMAIL as EMAIL } from '../data/contact.js'
 
 // TODO: policy jab bhi update ho, ye date badalna. Page ke top par dikhti hai.
 const LAST_UPDATED = 'November 2026'
 
-const EMAIL = 'support@medicalglobalacademy.com'
 
 /* ============================================================================
  * Policy content. Block types:

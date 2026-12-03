@@ -18,9 +18,8 @@ export function courseImageUrl(image) {
   return `${COURSE_IMAGE_BASE}${encodeURIComponent(image.replace(/^\/+/, ''))}`
 }
 
-export const COUNSELLOR_PHONE_DISPLAY = '+91 92899 94218'
-export const COUNSELLOR_PHONE_HREF = 'tel:+919289994218'
-export const COUNSELLOR_WHATSAPP = '919289994218'
+// Re-exported so existing imports keep working; the values live in data/contact.js.
+export { COUNSELLOR_PHONE_DISPLAY, COUNSELLOR_PHONE_HREF, COUNSELLOR_WHATSAPP } from '../data/contact.js'
 
 // Any of these inside department / category / name / slug marks a course as Gastroenterology.
 const SPECIALTY_KEYWORDS = ['gastro']

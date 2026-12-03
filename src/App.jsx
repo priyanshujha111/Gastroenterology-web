@@ -6,8 +6,10 @@ import Courses from './pages/Courses.jsx'
 import CourseDetail from './pages/CourseDetail.jsx'
 import Doctors from './pages/Doctors.jsx'
 import DoctorProfile from './pages/DoctorProfile.jsx'
+import Hospitals from './pages/Hospitals.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import Support from './pages/Support.jsx'
+import Contact from './pages/Contact.jsx'
 import Terms from './pages/Terms.jsx'
 import RefundPolicy from './pages/RefundPolicy.jsx'
 import Sitemap from './pages/Sitemap.jsx'
@@ -23,7 +25,9 @@ export default function App() {
         <Route path="courses/:slug" element={<CourseDetail />} />
         <Route path="doctors" element={<Doctors />} />
         <Route path="doctors/:id" element={<DoctorProfile />} />
+        <Route path="hospitals" element={<Hospitals />} />
         <Route path="privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="contact" element={<Contact />} />
         <Route path="support" element={<Support />} />
         <Route path="terms" element={<Terms />} />
         <Route path="refund-policy" element={<RefundPolicy />} />

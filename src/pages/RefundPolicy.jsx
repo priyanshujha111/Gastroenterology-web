@@ -1,10 +1,9 @@
 import LegalPage from '../components/LegalPage.jsx'
+import { COUNSELLOR_PHONE_DISPLAY as PHONE, COUNSELLOR_PHONE_HREF, SUPPORT_EMAIL as EMAIL } from '../data/contact.js'
 
 // TODO: jab bhi policy update ho, ye date badalna. Page ke top par dikhti hai.
 const LAST_UPDATED = '2026'
 
-const EMAIL = 'support@medicalglobalacademy.com'
-const PHONE = '+91 9289994218'
 
 /* ============================================================================
  * Refund & Cancellation Policy content (as supplied by MGA). Rendered by components/LegalPage.jsx.
@@ -110,7 +109,7 @@ export default function RefundPolicy() {
         email={EMAIL}
         links={[
           { text: EMAIL, href: `mailto:${EMAIL}` },
-          { text: PHONE, href: `tel:${PHONE.replace(/\s/g, '')}` },
+          { text: PHONE, href: COUNSELLOR_PHONE_HREF },
         ]}
       />
     </>
