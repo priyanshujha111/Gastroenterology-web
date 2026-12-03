@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { courseImageUrl } from './courseList.js'
+import { fetchAllCourses } from './courseFeed.js'
 
 /* ============================================================================
  * MGA LMS: Gastroenterology course feed
@@ -7,7 +8,9 @@ import { courseImageUrl } from './courseList.js'
  * GET https://24x7.medicalglobalacademy.com/api/course-list
  *
  * Observed response (inspected 2026-11-06):
- *   - A plain top-level ARRAY of course objects (321 at inspection), ~578 KB.
+ *   - A plain top-level ARRAY of course objects (321 on 2026-11-06; 509 / ~820 KB on 2026-11-20).
+ *   - No pagination: page / per_page / limit are ignored; the full array is always returned.
+ *   - CORS: Access-Control-Allow-Origin: * (checked 2026-11-20), so the browser can fetch it directly.
  *   - NO server-side filtering: ?category=, ?category_id=, ?department=,
  *     ?specialty=, ?search=, ?filter= are all ignored. We filter client-side.
  *   - Per course: id, name, slug, type ('Fellowship' | 'Pg Diploma' | 'Certificate'),
@@ -54,11 +57,7 @@ export function matchesGastroenterology(raw) {
 
 /* ── Response → app shape ──────────────────────────────────────────────────── */
 
-/** The endpoint returns a top-level array. Anything else means the API changed. */
-function extractCourseList(json) {
-  if (Array.isArray(json)) return json
-  throw new Error('Unexpected LMS response: expected a top-level array (see src/api/lms.js).')
-}
+// (The "expected a top-level array" check now lives in courseFeed.js.)
 
 // TODO: Confirm with LMS team whether online_cpd/hybrid_cpd are full program prices
 // and whether currency is always INR. Until then we show only `fee`, labelled
@@ -112,23 +111,14 @@ export function mapCourse(raw) {
 
 /* ── Fetching (one shared request for the whole app) ───────────────────────── */
 
+// The raw list download itself lives in courseFeed.js (shared with courseList.js).
 let coursesPromise = null
 
-/**
- * Fetches the full list once (≈578 KB, several seconds) and shares the result,
- * so Home, Courses and CourseDetail don't each download it. A failed request
- * clears the cache so "Try again" really retries.
- */
+/** Gastroenterology courses only, mapped for the cards. */
 export function fetchGastroCourses() {
   if (!coursesPromise) {
-    const url = new URL(LMS_CONFIG.endpoint, LMS_CONFIG.baseUrl)
-    coursesPromise = fetch(url, { headers: { Accept: 'application/json' } })
-      .then((res) => {
-        if (!res.ok) throw new Error(`LMS request failed: ${res.status} ${res.statusText}`)
-        return res.json()
-      })
-      .then((json) => {
-        const all = extractCourseList(json)
+    coursesPromise = fetchAllCourses()
+      .then((all) => {
         const matched = all.filter(matchesGastroenterology)
         if (import.meta.env.DEV) {
           console.info(`[lms] ${all.length} courses from API, ${matched.length} matched Gastroenterology`)
@@ -173,4 +163,79 @@ export function useGastroCourses() {
   }
 
   return { ...state, retry }
+}
+
+/* ── "MGA at a Glance" counts (whole MGA catalogue, not just GI) ───────────── */
+
+// Shown if the API fails, is blocked or takes too long. Never zeros, never an error.
+// Live figures as of 2026-11-20; update when the catalogue changes noticeably.
+export const FALLBACK_COURSE_COUNTS = { total: 509, fellowship: 398, certificate: 47, pgDiploma: 64 }
+
+const COUNTS_CACHE_KEY = 'mga:course-counts:v1'
+const COUNTS_TIMEOUT_MS = 8000
+
+function readCachedCounts() {
+  try {
+    const c = JSON.parse(sessionStorage.getItem(COUNTS_CACHE_KEY))
+    return c && Number(c.total) > 0 ? c : null
+  } catch {
+    return null
+  }
+}
+
+export function countCourseTypes(all) {
+  const counts = { total: all.length, fellowship: 0, certificate: 0, pgDiploma: 0 }
+  for (const c of all) {
+    const t = String(c?.type ?? '').trim().toLowerCase()
+    if (t === 'fellowship') counts.fellowship += 1
+    else if (t === 'certificate') counts.certificate += 1
+    else if (t === 'pg diploma') counts.pgDiploma += 1
+  }
+  return counts
+}
+
+function fetchCourseCounts() {
+  return fetchAllCourses().then((all) => {
+    const counts = countCourseTypes(all)
+    if (!counts.total) throw new Error('Course API returned an empty list')
+    try {
+      sessionStorage.setItem(COUNTS_CACHE_KEY, JSON.stringify(counts))
+    } catch {
+      /* storage blocked (private mode etc.): counts just aren't cached */
+    }
+    return counts
+  })
+}
+
+/**
+ * status: 'loading' | 'live' | 'fallback'. `counts` is null only while loading.
+ * Session cache → instant. Failure or >8 s → fallback numbers. If the live data
+ * lands after the timeout, it replaces the fallback (the count-up animates across).
+ */
+export function useCourseCounts() {
+  const [state, setState] = useState(() => {
+    const cached = readCachedCounts()
+    return cached ? { status: 'live', counts: cached } : { status: 'loading', counts: null }
+  })
+
+  useEffect(() => {
+    if (readCachedCounts()) return undefined
+    let active = true
+    const timer = setTimeout(() => {
+      if (active) setState((s) => (s.status === 'loading' ? { status: 'fallback', counts: FALLBACK_COURSE_COUNTS } : s))
+    }, COUNTS_TIMEOUT_MS)
+    fetchCourseCounts()
+      .then((counts) => active && setState({ status: 'live', counts }))
+      .catch((err) => {
+        if (import.meta.env.DEV) console.warn('[lms] course counts unavailable, using fallback', err)
+        if (active) setState({ status: 'fallback', counts: FALLBACK_COURSE_COUNTS })
+      })
+      .finally(() => clearTimeout(timer))
+    return () => {
+      active = false
+      clearTimeout(timer)
+    }
+  }, [])
+
+  return state
 }

@@ -97,7 +97,7 @@ function Icon({ path, className = 'h-6 w-6' }) {
 export default function Doctors() {
   return (
     <>
-      <title>Faculty | GastroenterologyNow by MGA</title>
+      <title>Faculty | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Meet the faculty who teach Medical Global Academy's Gastroenterology programmes, and how they support your learning."

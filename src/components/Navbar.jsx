@@ -14,6 +14,8 @@ const NAV_LINKS = [
   { to: '/about', label: 'About' },
   { to: '/courses', label: 'Courses' },
   { to: '/doctors', label: 'Doctors' },
+  { to: '/hospitals', label: 'Hospitals' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 const focusRing =
@@ -107,7 +109,7 @@ export default function Navbar() {
       >
         <nav
           aria-label="Main"
-          className="mx-auto flex max-w-7xl items-center gap-10 px-4 py-4 sm:px-5 md:py-5 lg:px-6"
+          className="mx-auto flex max-w-7xl items-center gap-6 px-4 xl:gap-10 py-4 sm:px-5 md:py-5 lg:px-6"
         >
           {/* Logo + wordmark */}
           <Link to="/" className={`flex min-w-0 shrink-0 items-center gap-3 rounded-md ${focusRing}`}>
@@ -132,7 +134,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop links: centred in the space between the logo and the auth buttons */}
-          <ul className="hidden flex-1 items-center justify-center gap-8 lg:flex">
+          <ul className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-8">
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
                 <NavLink to={l.to} end={l.end} className={desktopLinkClass}>
@@ -143,19 +145,19 @@ export default function Navbar() {
           </ul>
 
           {/* Desktop auth: Login text link + Sign Up anchor button */}
-          <div className="ml-auto hidden items-center gap-6 lg:flex">
+          <div className="ml-auto hidden items-center gap-5 lg:flex xl:gap-6">
             {/* Styled as a text link; it's a <button> because it opens a modal, not a page. */}
             <button
               type="button"
               onClick={() => openModal('login')}
-              className={`rounded-md py-2 text-sm font-medium tracking-wider text-text transition-colors hover:text-primary ${focusRing}`}
+              className={`rounded-md py-2 text-sm whitespace-nowrap font-medium tracking-wider text-text transition-colors hover:text-primary ${focusRing}`}
             >
               Login
             </button>
             <button
               type="button"
               onClick={() => openModal('signup')}
-              className={`rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition hover:bg-primary-dark ${focusRing}`}
+              className={`rounded-lg bg-primary px-5 py-2.5 text-sm whitespace-nowrap font-semibold tracking-wide text-white transition hover:bg-primary-dark ${focusRing}`}
             >
               Sign Up
             </button>

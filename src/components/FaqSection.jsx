@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     question: 'How do I enrol?',
-    answer: `Open a course and choose Enroll Now, or call our counsellor on ${COUNSELLOR_PHONE_DISPLAY} and we will help you pick the right programme.`,
+    answer: `Open a course and choose Enroll Now, or fill in the enquiry form on our Contact page. You can also call our counsellor on ${COUNSELLOR_PHONE_DISPLAY} and we will help you pick the right programme.`,
   },
 ]
 

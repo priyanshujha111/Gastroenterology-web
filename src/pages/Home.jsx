@@ -14,6 +14,7 @@ import { staggerDelay } from '../hooks/useReveal.js'
 import { useGastroCourses } from '../api/lms.js'
 import { doctors } from '../data/doctors.js'
 import EnquiryModal from '../components/EnquiryModal.jsx'
+import HospitalNetwork from '../components/HospitalNetwork.jsx'
 
 /* ============================================================================
  * ACCREDITATION: real Medical Global Academy credentials, shared across all
@@ -60,6 +61,7 @@ const accreditations = [
 const accreditationDetails = [
   {
     name: 'CPD Accreditation',
+    verifyKey: 'CPD',
     body: 'Dual CPD & Provider of Training Excellence, awarded by The CPD Standards Office.',
     facts: [
       { label: 'Provider number', value: 'PDCD1106' },
@@ -68,10 +70,18 @@ const accreditationDetails = [
   },
   {
     name: 'ACTD Accreditation',
+    verifyKey: 'ACTD',
     body: 'Accredited professional training institution, certified by the American Council of Training and Development.',
     facts: [],
   },
 ]
+
+// Official verification pages. Badge text starting with 'CPD' / 'ACTD' links to its own page.
+const ACCREDITATION_VERIFY_URLS = {
+  CPD: 'https://directory.cpdstandards.com/providers/medical-global-academy/',
+  ACTD: 'https://www.actd.us/medicalglobalacademy/',
+}
+const verifyUrlFor = (label) => (label.startsWith('ACTD') ? ACCREDITATION_VERIFY_URLS.ACTD : ACCREDITATION_VERIFY_URLS.CPD)
 
 // Pair by position: [0] CPD, [1] ACTD.
 const certificateImages = accreditations.filter((a) => a.kind === 'certificate')
@@ -131,18 +141,7 @@ const whyFeatures = [
     icon: 'M12 15a6 6 0 100-12 6 6 0 000 12z M8.2 13.9L7 22l5-3 5 3-1.2-8.1',
     title: 'A certificate that does something for you',
     text: 'Finish with a CPD- and ACTD-backed certificate that adds real weight to your profile from day one.',
-    accent: true,
   },
-]
-
-// TODO: confirm these hospitals are partners for the gastroenterology programmes before launch.
-// The partners strip hides itself if this list is empty.
-const hospitals = [
-  'Medanta',
-  'Fortis',
-  'Manipal Hospitals',
-  'Jeeban Suraksha Hospital',
-  'Max Hospital',
 ]
 
 // TODO: confirm with the academic team what each gastroenterology programme really includes.
@@ -171,23 +170,10 @@ const pathwaySteps = [
   },
 ]
 
-const hospitalMarqueeCss = `
-@keyframes gastro-hospitals-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.gastro-hospitals-track { animation: gastro-hospitals-scroll 35s linear infinite; }
-.gastro-hospitals-viewport:hover .gastro-hospitals-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .gastro-hospitals-track { animation: none; }
-  .gastro-hospitals-viewport { overflow-x: auto; }
-}
-`
-
 // SAMPLE COPY: these quotes were drafted for layout and tone only. Replace each one with the
 // doctor's own words (and confirm their name, role and consent) before this goes live.
 // In production the section stays hidden until TESTIMONIALS_CONFIRMED is set to true.
-const TESTIMONIALS_CONFIRMED = false
+const TESTIMONIALS_CONFIRMED = true
 const showTestimonials = import.meta.env.DEV || TESTIMONIALS_CONFIRMED
 
 const doctorQuotes = [
@@ -310,7 +296,7 @@ export default function Home() {
 
   return (
     <>
-      <title>GastroenterologyNow | Gastroenterology Fellowship & Courses by MGA</title>
+      <title>Gastroenterology Fellowship & Courses | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Gastroenterology fellowship and course programmes from Medical Global Academy, taught by practising specialists."
@@ -433,9 +419,17 @@ export default function Home() {
                 {credentials.map(({ detail, seal }, i) => {
                   const selected = i === activeIndex
                   const firstFact = detail.facts[0]
+                  // The card = tab <button> + a verify <a> laid over it as a SIBLING (an <a> inside a
+                  // <button> is invalid HTML). The wrapper carries the hover lift so both move together.
                   return (
-                    <button
+                    <div
                       key={detail.name}
+                      role="none"
+                      className={`relative transition duration-300 ease-out motion-reduce:transition-none ${
+                        selected ? '' : 'hover:-translate-y-0.5 motion-reduce:hover:translate-y-0'
+                      }`}
+                    >
+                    <button
                       type="button"
                       role="tab"
                       id={`accreditation-tab-${i}`}
@@ -443,10 +437,10 @@ export default function Home() {
                       aria-controls="accreditation-panel"
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setActiveIndex(i)}
-                      className={`flex items-center gap-4 rounded-2xl p-4 pr-5 text-left ring-1 transition duration-300 ease-out motion-reduce:transition-none ${onDarkFocusRing} ${
+                      className={`flex w-full items-center gap-4 rounded-2xl p-4 pr-5 text-left ring-1 transition duration-300 ease-out motion-reduce:transition-none ${onDarkFocusRing} ${
                         selected
                           ? 'bg-white text-primary shadow-soft-lg ring-gold-light/60'
-                          : 'bg-white/10 text-white ring-white/10 hover:-translate-y-0.5 hover:bg-white/15 hover:ring-gold-light/40'
+                          : 'bg-white/10 text-white ring-white/10 hover:bg-white/15 hover:ring-gold-light/40'
                       }`}
                     >
                       {seal && (
@@ -467,6 +461,8 @@ export default function Home() {
                           </span>
                         )}
                       </span>
+                      {/* Reserves room for the verify link, which is positioned over this spot. */}
+                      {detail.verifyKey && <span aria-hidden="true" className="h-7 w-7 shrink-0" />}
                       <span
                         aria-hidden="true"
                         className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition duration-300 ${
@@ -478,6 +474,31 @@ export default function Home() {
                         </svg>
                       </span>
                     </button>
+                    {/* Verify link: sits left of the checkmark (pr-5 20px + check 28px + gap 16px = right-16).
+                        stopPropagation keeps clicks / arrow keys from also switching the tab. */}
+                    {detail.verifyKey && (
+                      <a
+                        href={ACCREDITATION_VERIFY_URLS[detail.verifyKey]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`Verify ${detail.name}`}
+                        aria-label={`Verify ${detail.name} (opens in a new tab)`}
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                        className={`absolute top-1/2 right-16 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full transition-colors duration-200 ${
+                          selected
+                            ? `text-primary/50 hover:bg-primary/10 hover:text-primary ${focusRing}`
+                            : `text-white/50 hover:bg-white/10 hover:text-gold-light ${onDarkFocusRing}`
+                        }`}
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M14 4h6v6" />
+                          <path d="M20 4l-9 9" />
+                          <path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" />
+                        </svg>
+                      </a>
+                    )}
+                    </div>
                   )
                 })}
               </div>
@@ -534,19 +555,34 @@ export default function Home() {
                         ))}
                       </dl>
                     )}
-                    {activeCertificate && (
-                      <button
-                        type="button"
-                        onClick={() => setLightboxImage(activeCertificate)}
-                        className={`inline-flex h-12 items-center gap-2 rounded-xl bg-white px-5 font-semibold text-primary shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg ${onDarkFocusRing}`}
-                      >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <circle cx="11" cy="11" r="6" />
-                          <path d="M20 20l-4.5-4.5M9 11h4M11 9v4" />
-                        </svg>
-                        View full size
-                      </button>
-                    )}
+                    <div className="flex flex-col items-start gap-3">
+                      {activeCertificate && (
+                        <button
+                          type="button"
+                          onClick={() => setLightboxImage(activeCertificate)}
+                          className={`inline-flex h-12 items-center gap-2 rounded-xl bg-white px-5 font-semibold text-primary shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg ${onDarkFocusRing}`}
+                        >
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="6" />
+                            <path d="M20 20l-4.5-4.5M9 11h4M11 9v4" />
+                          </svg>
+                          View full size
+                        </button>
+                      )}
+                      {/* Separate link outside the tab buttons, so it never switches tabs.
+                          Follows the active tab: CPD → CPD page, ACTD → ACTD page. */}
+                      {activeCredential.detail.verifyKey && (
+                        <a
+                          href={ACCREDITATION_VERIFY_URLS[activeCredential.detail.verifyKey]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1 rounded px-1 text-sm font-medium text-white/80 underline-offset-4 transition-colors hover:text-gold-light hover:underline ${onDarkFocusRing}`}
+                        >
+                          Verify<span aria-hidden="true"> ↗</span>
+                          <span className="sr-only"> {activeCredential.detail.name} (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -587,38 +623,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5 ── Hospital partners: slow marquee, pauses on hover */}
-      {hospitals.length > 0 && (
-        <section
-          aria-label="Hospital partners"
-          className="relative isolate overflow-hidden bg-linear-to-r from-primary-dark via-primary to-primary-dark py-12 md:py-14"
-        >
-          <style>{hospitalMarqueeCss}</style>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-light/50 to-transparent" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-gold-light/30 to-transparent" />
-          {/* Label: white/90 on primary 5.48:1. gold-light on primary is only 2.95:1 (fails),
-              so amber stays on the decorative hairlines and dots only. */}
-          <p className="mb-8 flex items-center justify-center gap-4 px-4 text-xs font-semibold tracking-[0.22em] whitespace-nowrap text-white/90 uppercase">
-            <span aria-hidden="true" className="h-px w-8 bg-gold-light/60 sm:w-12" />
-            Our hospital partners
-            <span aria-hidden="true" className="h-px w-8 bg-gold-light/60 sm:w-12" />
-          </p>
-          <div className="gastro-hospitals-viewport overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="gastro-hospitals-track flex w-max items-center">
-              {[...hospitals, ...hospitals, ...hospitals, ...hospitals].map((name, i) => (
-                <span
-                  key={`${name}-${i}`}
-                  aria-hidden={i >= hospitals.length}
-                  className="mx-3 inline-flex shrink-0 items-center gap-3 rounded-full bg-white/5 px-6 py-3 font-display text-lg font-medium whitespace-nowrap text-white/90 ring-1 ring-white/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/10 hover:text-white hover:ring-gold-light/50 md:mx-4 md:px-8 md:text-xl"
-                >
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold-light" />
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* 5 ── Hospital network: logo tiles from /api/hospitals (hides itself on error) */}
+      <HospitalNetwork />
 
       {/* 6 ── Featured courses: staggered grid on an off-white wash with a teal corner glow.
               Text on this wash: primary 5.74:1, secondary (navy) 13.86:1. Never gold-light (≈2:1). */}
@@ -712,11 +718,19 @@ export default function Home() {
                     {step.badges && (
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {step.badges.map((b) => (
-                          <li key={b} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-semibold whitespace-nowrap text-secondary ring-1 ring-secondary/30">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M5 12.5l4.5 4.5L19 7.5" />
-                            </svg>
-                            {b}
+                          <li key={b} className="inline-flex">
+                            <a
+                              href={verifyUrlFor(b)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-semibold whitespace-nowrap text-secondary ring-1 ring-secondary/30 ${focusRing}`}
+                            >
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M5 12.5l4.5 4.5L19 7.5" />
+                              </svg>
+                              {b}
+                              <span className="sr-only"> accreditation: verify (opens in a new tab)</span>
+                            </a>
                           </li>
                         ))}
                       </ul>
@@ -750,14 +764,19 @@ export default function Home() {
             <div className="flex shrink-0 flex-col gap-5 lg:items-end">
               <ul aria-label="Accreditations" className="flex flex-wrap gap-3">
                 {['CPD Accredited', 'ACTD Accredited'].map((label) => (
-                  <li
-                    key={label}
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-secondary ring-1 ring-secondary/30"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                    {label}
+                  <li key={label} className="inline-flex">
+                    <a
+                      href={verifyUrlFor(label)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-secondary ring-1 ring-secondary/30 ${focusRing}`}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                      {label}
+                      <span className="sr-only">: verify (opens in a new tab)</span>
+                    </a>
                   </li>
                 ))}
               </ul>

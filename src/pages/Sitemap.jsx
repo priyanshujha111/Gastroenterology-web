@@ -18,6 +18,7 @@ const staticGroups = [
       { to: '/about', label: 'About us' },
       { to: '/courses', label: 'All courses' },
       { to: '/doctors', label: 'Our doctors' },
+      { to: '/hospitals', label: 'Hospital network' },
     ],
   },
   {
@@ -31,6 +32,7 @@ const staticGroups = [
   {
     title: 'Help & legal',
     links: [
+      { to: '/contact', label: 'Contact us' },
       { to: '/support', label: 'Support' },
       { to: '/privacy-policy', label: 'Privacy Policy' },
       { to: '/terms', label: 'Terms & Conditions' },
@@ -128,7 +130,7 @@ export default function Sitemap() {
 
   return (
     <>
-      <title>Sitemap | GastroenterologyNow</title>
+      <title>Sitemap | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Every page on GastroenterologyNow by Medical Global Academy: courses, doctors, support and legal pages."

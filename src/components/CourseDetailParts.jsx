@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { COUNSELLOR_WHATSAPP } from '../api/courseList.js'
+
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
@@ -10,40 +11,87 @@ const inputClass =
 
 /* ============================================================================
  * APPLY FORM
- * No lead-capture API is known yet, so submitting opens WhatsApp with the details
- * pre-filled for the counsellor. TODO: replace onSubmit with a POST to your lead API.
+ * Submitting POSTs the enquiry to the enquiry API (VITE_API_URL + /api/enquiry),
+ * which saves it and emails the team. On success the fields are cleared, a thank-you
+ * message is shown and `onSubmitted(form)` is called.
+ *
+ * `courseOptions` (optional, array of course names): shows a programme dropdown
+ * instead of the read-only field; `course.name` is then the default choice.
  * ========================================================================== */
-export function ApplyForm({ course, onSubmitted }) {
-  const [form, setForm] = useState({
+export const ENQUIRY_SUCCESS_MESSAGE = 'Thank you, our counsellor will contact you shortly.'
+
+export function ApplyForm({ course, courseOptions, onSubmitted, submitLabel = 'Submit application' }) {
+  const emptyForm = {
     name: '',
     email: '',
     phone: '',
     country: 'India',
     qualification: '',
-  })
-
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
-
-  const onSubmit = (e) => {
-    e.preventDefault()
-    const message = [
-      `Hello MGA, I would like to apply for "${course.name}".`,
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Mobile: ${form.phone}`,
-      `Country: ${form.country}`,
-      `Highest qualification: ${form.qualification}`,
-    ].join('\n')
-    window.open(
-      `https://wa.me/${COUNSELLOR_WHATSAPP}?text=${encodeURIComponent(message)}`,
-      '_blank',
-      'noopener,noreferrer',
-    )
-    onSubmitted?.(form)
+    programme: course.name,
   }
+  const [form, setForm] = useState(emptyForm)
+  const [website, setWebsite] = useState('') // honeypot: humans never see or fill this
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [errorMessage, setErrorMessage] = useState('')
+
+  const set = (key) => (e) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }))
+    if (status === 'success' || status === 'error') setStatus('idle')
+  }
+
+  const onSubmit = async (e) => {
+    e.preventDefault()
+    if (status === 'sending') return
+    setStatus('sending')
+    setErrorMessage('')
+
+    try {
+      if (!API_URL) throw new Error('config')
+      const res = await fetch(`${API_URL}/api/enquiry`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          doctor_name: form.name,
+          email: form.email,
+          mobile_number: form.phone,
+          country: form.country,
+          course_programme: form.programme,
+          highest_qualification: form.qualification,
+          website,
+        }),
+        signal: AbortSignal.timeout(20000),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.success) {
+        setErrorMessage(data.error || 'Sorry, we could not send your enquiry. Please try again.')
+        setStatus('error')
+        return
+      }
+      const submitted = form
+      setForm(emptyForm)
+      setWebsite('')
+      setStatus('success')
+      onSubmitted?.(submitted)
+    } catch {
+      setErrorMessage('Sorry, we could not send your enquiry. Please check your connection and try again.')
+      setStatus('error')
+    }
+  }
+
+  const sending = status === 'sending'
 
   return (
     <form onSubmit={onSubmit} className="mt-5 grid gap-4">
+      {/* Honeypot: kept off-screen and out of the tab order; bots that fill it are discarded by the API.
+          Its name/label deliberately avoid words like "website" or "url": browser autofill and password
+          managers fill fields they recognise even when hidden, which made real visitors look like bots.
+          The value is still sent to the API under the `website` key. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
+        <label>
+          Leave this empty
+          <input type="text" name="hp_check_field" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        </label>
+      </div>
       <label className="block text-sm font-semibold text-secondary">
         Doctor full name *
         <input required value={form.name} onChange={set('name')} placeholder="e.g. Dr. Rajesh Kumar" className={inputClass} />
@@ -62,7 +110,18 @@ export function ApplyForm({ course, onSubmitted }) {
       </label>
       <label className="block text-sm font-semibold text-secondary">
         Course programme
-        <input readOnly value={course.name} className={`${inputClass} bg-[#F4FBFA] text-text/70`} />
+        {courseOptions?.length ? (
+          <select value={form.programme} onChange={set('programme')} className={inputClass}>
+            <option value={course.name}>{course.name}</option>
+            {courseOptions
+              .filter((n) => n !== course.name)
+              .map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+          </select>
+        ) : (
+          <input readOnly value={course.name} className={`${inputClass} bg-[#F4FBFA] text-text/70`} />
+        )}
       </label>
       <label className="block text-sm font-semibold text-secondary">
         Highest qualification *
@@ -76,11 +135,33 @@ export function ApplyForm({ course, onSubmitted }) {
 
       <button
         type="submit"
-        className={`mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-6 font-semibold text-white shadow-lg shadow-primary/25 transition duration-300 ease-out hover:-translate-y-0.5 hover:from-[#0FA796] hover:to-[#0B6E75] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
+        disabled={sending}
+        aria-busy={sending}
+        className={`mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-6 font-semibold text-white shadow-lg shadow-primary/25 transition duration-300 ease-out hover:-translate-y-0.5 hover:from-[#0FA796] hover:to-[#0B6E75] disabled:cursor-wait disabled:opacity-75 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
       >
-        Submit application <span aria-hidden="true">→</span>
+        {sending ? (
+          <>
+            <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white motion-reduce:animate-none" />
+            Sending…
+          </>
+        ) : (
+          <>
+            {submitLabel} <span aria-hidden="true">→</span>
+          </>
+        )}
       </button>
-      <p className="text-xs text-text/60">Submitting opens WhatsApp with your details ready to send to our counsellor.</p>
+      <div aria-live="polite">
+        {status === 'success' && (
+          <p role="status" className="rounded-xl bg-[#D9F3EF] px-4 py-3 text-sm font-semibold text-[#0B6E75]">
+            {ENQUIRY_SUCCESS_MESSAGE}
+          </p>
+        )}
+        {status === 'error' && (
+          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+            {errorMessage}
+          </p>
+        )}
+      </div>
     </form>
   )
 }

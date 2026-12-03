@@ -1,9 +1,9 @@
 import LegalPage from '../components/LegalPage.jsx'
+import { SUPPORT_EMAIL as EMAIL } from '../data/contact.js'
 
 // TODO: policy jab bhi update ho, ye date badalna. Page ke top par dikhti hai.
 const LAST_UPDATED = 'November 2026'
 
-const EMAIL = 'support@medicalglobalacademy.com'
 
 /* ============================================================================
  * Policy content. Block types:
@@ -260,7 +260,7 @@ const sections = [
 export default function PrivacyPolicy() {
   return (
     <>
-      <title>Privacy Policy | GastroenterologyNow</title>
+      <title>Privacy Policy | MGA Gastroenterology</title>
       <meta
         name="description"
         content="How Medical Global Academy collects, uses, stores and shares your information across its websites and mobile app."

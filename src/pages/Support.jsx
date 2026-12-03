@@ -5,16 +5,20 @@ import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { FaqItem } from '../components/FaqSection.jsx'
 import { staggerDelay } from '../hooks/useReveal.js'
-import { COUNSELLOR_PHONE_HREF, COUNSELLOR_WHATSAPP } from '../api/courseList.js'
+import {
+  COUNSELLOR_PHONE_DISPLAY as PHONE_DISPLAY,
+  COUNSELLOR_PHONE_HREF,
+  COUNSELLOR_WHATSAPP,
+  RESPONSE_TIME,
+  SUPPORT_EMAIL as EMAIL,
+  SUPPORT_HOURS as HOURS,
+} from '../data/contact.js'
 
 /*
  * Support page (/support). All copy as supplied by MGA.
- * Contact details: same phone/WhatsApp number as the Footer and course pages (+91 9289994218).
+ * Contact details come from data/contact.js (shared with the Footer, Contact and course pages).
  */
 
-const EMAIL = 'support@medicalglobalacademy.com'
-const PHONE_DISPLAY = '+91 9289994218'
-const HOURS = 'Mon–Sat, 10:00 AM – 6:00 PM IST'
 const WHATSAPP_HREF = `https://wa.me/${COUNSELLOR_WHATSAPP}`
 const DELETE_REQUEST_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Account Deletion Request')}`
 
@@ -42,7 +46,7 @@ const icons = {
 }
 
 const contactItems = [
-  { label: 'Support Email', value: EMAIL, href: `mailto:${EMAIL}`, icon: icons.mail },
+  { label: 'Support Email', value: <>{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</>, href: `mailto:${EMAIL}`, icon: icons.mail },
   { label: 'Phone / WhatsApp', value: PHONE_DISPLAY, href: COUNSELLOR_PHONE_HREF, icon: icons.phone },
   { label: 'Support Hours', value: HOURS, icon: icons.clock },
 ]
@@ -101,7 +105,7 @@ const usefulLinks = [
   { label: 'Privacy Policy', to: '/privacy-policy' },
   { label: 'Terms & Conditions', to: '/terms' },
   { label: 'Refund & Cancellation Policy', to: '/refund-policy' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Contact Us', to: '/contact' },
 ]
 
 const appInfo = [
@@ -131,7 +135,7 @@ export default function Support() {
 
   return (
     <>
-      <title>Support | GastroenterologyNow by Medical Global Academy</title>
+      <title>Support | MGA Gastroenterology</title>
       <meta
         name="description"
         content="Get help with the Medical Global Academy app: account access, enrolment, courses, live classes, payments, certificates and account deletion."
@@ -187,7 +191,7 @@ export default function Support() {
                   </span>
                   <div className="min-w-0">
                     <dt className="text-xs font-semibold tracking-wider text-white/70 uppercase">{c.label}</dt>
-                    <dd className="mt-1 text-base leading-relaxed break-words text-white">
+                    <dd className="mt-1 text-base leading-relaxed wrap-anywhere text-white">
                       {c.href ? (
                         <a href={c.href} className="rounded font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                           {c.value}
@@ -217,8 +221,7 @@ export default function Support() {
               </a>
             </div>
             <p className="mt-6 border-t border-white/15 pt-5 text-sm text-white/85">
-              <span className="font-semibold text-white">Response Time:</span> We usually respond within 24–48 business
-              hours.
+              <span className="font-semibold text-white">Response Time:</span> {RESPONSE_TIME}
             </p>
           </Reveal>
         </div>

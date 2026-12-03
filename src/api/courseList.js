@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
+import { COURSE_API_URL, fetchAllCourses } from './courseFeed.js'
 
-export const COURSE_API_URL =
-  import.meta.env.VITE_COURSE_API_URL || 'https://24x7.medicalglobalacademy.com/api/course-list'
+export { COURSE_API_URL }
 
 const API_ORIGIN = new URL(COURSE_API_URL, 'https://24x7.medicalglobalacademy.com').origin
 
@@ -18,9 +18,8 @@ export function courseImageUrl(image) {
   return `${COURSE_IMAGE_BASE}${encodeURIComponent(image.replace(/^\/+/, ''))}`
 }
 
-export const COUNSELLOR_PHONE_DISPLAY = '+91 92899 94218'
-export const COUNSELLOR_PHONE_HREF = 'tel:+919289994218'
-export const COUNSELLOR_WHATSAPP = '919289994218'
+// Re-exported so existing imports keep working; the values live in data/contact.js.
+export { COUNSELLOR_PHONE_DISPLAY, COUNSELLOR_PHONE_HREF, COUNSELLOR_WHATSAPP } from '../data/contact.js'
 
 // Any of these inside department / category / name / slug marks a course as Gastroenterology.
 const SPECIALTY_KEYWORDS = ['gastro']
@@ -94,13 +93,8 @@ function loadCourses(force = false) {
   if (!force && cache) return Promise.resolve(cache)
   if (!force && inflight) return inflight
 
-  inflight = fetch(COURSE_API_URL, { headers: { Accept: 'application/json' } })
-    .then((res) => {
-      if (!res.ok) throw new Error(`Course API returned HTTP ${res.status}`)
-      return res.json()
-    })
-    .then((data) => {
-      const list = Array.isArray(data) ? data : data?.data || data?.courses || []
+  inflight = fetchAllCourses(force)
+    .then((list) => {
       const courses = list.filter(matchesGastroenterology).map(mapCourse)
       if (import.meta.env.DEV) {
         console.info(`[courses] total: ${list.length}, matched Gastroenterology: ${courses.length}`)

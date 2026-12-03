@@ -1,9 +1,9 @@
 import LegalPage from '../components/LegalPage.jsx'
+import { SUPPORT_EMAIL as EMAIL } from '../data/contact.js'
 
 // TODO: jab bhi terms update hon, ye date badalna. Page ke top par dikhti hai.
 const LAST_UPDATED = 'September 25, 2026'
 
-const EMAIL = 'support@medicalglobalacademy.com'
 const WEBSITE = 'medicalglobalacademy.com'
 
 /* ============================================================================
@@ -138,7 +138,7 @@ const sections = [
 export default function Terms() {
   return (
     <>
-      <title>Terms &amp; Conditions | GastroenterologyNow</title>
+      <title>Terms &amp; Conditions | MGA Gastroenterology</title>
       <meta
         name="description"
         content="The terms and conditions for using the Medical Global Academy website and enrolling in its courses."

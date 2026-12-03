@@ -5,12 +5,12 @@ import Breadcrumb from '../components/Breadcrumb.jsx'
 import StatStrip from '../components/StatStrip.jsx'
 import { RibbonTrace, RibbonPattern } from '../components/RibbonArt.jsx'
 import CourseFeedState from '../components/CourseFeedState.jsx'
+import GlanceStats from '../components/GlanceStats.jsx'
 import { staggerDelay } from '../hooks/useReveal.js'
-import { useGastroCourses } from '../api/lms.js'
+import { useGastroCourses, useCourseCounts, FALLBACK_COURSE_COUNTS } from '../api/lms.js'
 import {
   specialties,
   specialtyIcons,
-  offerings,
   recognitions,
   approach,
   learningModes,
@@ -109,7 +109,10 @@ const promiseChips =['Trusted', 'Accredited', 'Career focused']
 
 // Hero visual: right-hand part of the MGA About banner (GI illustration + doctor), cropped so
 // none of the banner's baked-in text is included. 1126 x 630.
-const HERO_IMAGE = { src: '/about-hero-visual.jpg', width: 1126, height: 630 }
+// Intrinsic size of the file (1613×975). Below lg the card takes the image's own aspect ratio (no crop).
+// From lg the card stretches to the text column's height and the image uses object-cover, anchored at 78%
+// so the doctor stays fully in frame (the left edge of the illustration is trimmed). Spaces are URL-encoded.
+const HERO_IMAGE = { src: '/High-Tech%20Digestive%20Care%20Doctor.png', width: 1613, height: 975 }
 
 // Who We Are: the three company facts as compact icon blocks (copy unchanged).
 const whoWeAreFacts = [
@@ -150,12 +153,21 @@ const missionVision = [
   },
 ]
 
+// Who Can Apply: eligible degree holders, grouped by category.
+const eligibilityGroups = [
+  { label: 'NMC', degrees: ['MBBS', 'MD', 'MS', 'DGO', 'DCH', 'DNB', 'DM', 'MCh'] },
+  { label: 'AYUSH', degrees: ['BAMS', 'BHMS', 'BUMS'] },
+  { label: 'Dental', degrees: ['BDS', 'MDS'] },
+]
+
 export default function About() {
   const { status, courses, error, retry } = useGastroCourses()
+  const { counts } = useCourseCounts()
+  const totalPrograms = (counts ?? FALLBACK_COURSE_COUNTS).total
 
   return (
     <>
-      <title>About | GastroenterologyNow by Medical Global Academy</title>
+      <title>About Us | MGA Gastroenterology</title>
       <meta
         name="description"
         content="About Medical Global Academy: CPD & ACTD accredited PG Diplomas, Fellowships and Certificates, including Gastroenterology programmes with flexible learning for working doctors."
@@ -168,7 +180,7 @@ export default function About() {
         <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
         <RibbonTrace className="-z-10 text-primary-light opacity-40" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-12 pb-16 sm:px-5 md:pb-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:items-stretch px-4 pt-12 pb-16 sm:px-5 md:pb-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
           <div className="min-w-0">
             <Reveal>
               <Breadcrumb items={[{ label: 'About Us' }]} />
@@ -201,21 +213,21 @@ export default function About() {
               <p className="text-lg leading-relaxed text-text md:text-xl">
                 Medical Global Academy (MGA) is an online medical education platform designed for practising doctors who
                 want to continue learning while managing their professional responsibilities. Active since 2020, MGA
-                offers professional courses and fellowships for post-MBBS doctors, helping them upskill and advance
+                offers professional courses and fellowships for eligible medical professionals, helping them upskill and advance
                 their careers. Every programme is{' '}
                 <strong className="font-semibold text-primary">CPD &amp; ACTD accredited</strong>.
               </p>
             </Reveal>
           </div>
 
-          <Reveal delay={150} className="min-w-0">
+          <Reveal delay={150} className="min-w-0 lg:h-full">
             <img
               src={HERO_IMAGE.src}
-              alt="A doctor with a stethoscope beside an illustration of the digestive system"
+              alt="A smiling doctor in a white coat with a stethoscope, arms crossed, beside a glowing illustration of the stomach and intestines"
               width={HERO_IMAGE.width}
               height={HERO_IMAGE.height}
               fetchPriority="high"
-              className="block h-auto w-full rounded-3xl object-cover shadow-soft-lg ring-1 ring-primary/10"
+              className="block h-auto w-full rounded-3xl object-cover object-[78%_center] lg:h-full shadow-soft-lg ring-1 ring-primary/10"
             />
           </Reveal>
         </div>
@@ -242,32 +254,10 @@ export default function About() {
             </Link>
           </Reveal>
 
-          <ul className="grid min-w-0 gap-5 md:grid-cols-3 md:gap-6">
-            {offerings.map((item, i) => (
-              <Reveal as="li" key={item.title} delay={staggerDelay(i)} className="h-full min-w-0">
-                <Link
-                  to="/courses"
-                  className={`group flex h-full flex-col rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
-                >
-                  {/* flex-wrap: at 1024px a card is ~140px inside, so the pill drops under the icon instead of overflowing. */}
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <IconTile path={item.icon} />
-                    {/* Amber pill with navy text: 7.11:1. */}
-                    {item.badge && (
-                      <span className="rounded-full bg-gold-light px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide whitespace-nowrap text-secondary uppercase">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-5 font-display text-lg leading-snug font-semibold text-primary">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text/75">{item.line}</p>
-                  {item.count && (
-                    <p className="mt-auto pt-5 text-xs font-semibold tracking-wider text-secondary uppercase">{item.count}</p>
-                  )}
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
+          {/* Live "MGA at a Glance" counts from the LMS (replaces the old static offering cards). */}
+          <Reveal delay={100} className="min-w-0">
+            <GlanceStats />
+          </Reveal>
         </div>
       </section>
 
@@ -282,7 +272,7 @@ export default function About() {
           <Reveal className="min-w-0">
             <SectionHeading eyebrow="Specialties" title={<>Gastroenterology <strong>and More</strong></>} />
             <p className="mt-6 text-base leading-relaxed text-text/75 md:text-lg">
-              Our course catalog spans 300+ programs covering specialties such as {specialties.join(', ')}, and many
+              Our course catalog spans {totalPrograms}+ programs covering specialties such as {specialties.join(', ')}, and many
               more. Here, our focus is Gastroenterology: programmes for doctors who want to understand digestive and
               liver disease more deeply and manage it with greater confidence.
             </p>
@@ -441,6 +431,39 @@ export default function About() {
             </ul>
           </Reveal>
         </div>
+      </section>
+
+      {/* 7b ── Who Can Apply: one white card; the three degree categories as small cards inside it,
+             closing note below. 375px: categories stacked · 768px+: three side by side. */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+        <Reveal className="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
+          <SectionHeading eyebrow="Eligibility" title={<>Who Can <strong>Apply</strong></>} />
+
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {eligibilityGroups.map((g) => (
+              <li key={g.label} className="min-w-0 rounded-2xl bg-support/60 p-5 ring-1 ring-primary/10">
+                <h3 className="text-xs font-semibold tracking-[0.18em] text-primary-dark uppercase">{g.label}</h3>
+                <ul aria-label={`${g.label} degrees`} className="mt-4 flex flex-wrap gap-2">
+                  {g.degrees.map((d) => (
+                    <li
+                      key={d}
+                      className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-secondary shadow-soft ring-1 ring-primary/10"
+                    >
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-8 flex items-center gap-3 border-t border-primary/10 pt-6 text-base font-medium text-text">
+            <span aria-hidden="true" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <Icon path={icons.check} className="h-4 w-4" />
+            </span>
+            No NEET-PG or entrance exam required.
+          </p>
+        </Reveal>
       </section>
 
       {/* 8 ── How it works: the same pathway pattern as Home.jsx section 7 (pathwayNodes / pathwayConnectors),
