@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { ApplyForm } from '../components/CourseDetailParts.jsx'
+import { ApplyForm, ENQUIRY_SUCCESS_MESSAGE } from '../components/CourseDetailParts.jsx'
 import { SocialIcon } from '../components/Footer.jsx'
 import { staggerDelay } from '../hooks/useReveal.js'
 import { useCourseList } from '../api/courseList.js'
@@ -109,7 +109,7 @@ export default function Contact() {
                 </span>
                 <h2 className="mt-5 font-display text-2xl font-medium text-primary md:text-3xl">Thank you!</h2>
                 <p className="mt-3 max-w-lg text-base leading-relaxed text-text/75">
-                  WhatsApp has opened with your details ready to send. Press send there and our counsellor will reply.
+                  {ENQUIRY_SUCCESS_MESSAGE}
                   {' '}{RESPONSE_TIME}
                 </p>
                 <button

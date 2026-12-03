@@ -109,7 +109,10 @@ const promiseChips =['Trusted', 'Accredited', 'Career focused']
 
 // Hero visual: right-hand part of the MGA About banner (GI illustration + doctor), cropped so
 // none of the banner's baked-in text is included. 1126 x 630.
-const HERO_IMAGE = { src: '/about-hero-visual.jpg', width: 1126, height: 630 }
+// Intrinsic size of the file (1613×975). Below lg the card takes the image's own aspect ratio (no crop).
+// From lg the card stretches to the text column's height and the image uses object-cover, anchored at 78%
+// so the doctor stays fully in frame (the left edge of the illustration is trimmed). Spaces are URL-encoded.
+const HERO_IMAGE = { src: '/High-Tech%20Digestive%20Care%20Doctor.png', width: 1613, height: 975 }
 
 // Who We Are: the three company facts as compact icon blocks (copy unchanged).
 const whoWeAreFacts = [
@@ -177,7 +180,7 @@ export default function About() {
         <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
         <RibbonTrace className="-z-10 text-primary-light opacity-40" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-12 pb-16 sm:px-5 md:pb-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:items-stretch px-4 pt-12 pb-16 sm:px-5 md:pb-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
           <div className="min-w-0">
             <Reveal>
               <Breadcrumb items={[{ label: 'About Us' }]} />
@@ -217,14 +220,14 @@ export default function About() {
             </Reveal>
           </div>
 
-          <Reveal delay={150} className="min-w-0">
+          <Reveal delay={150} className="min-w-0 lg:h-full">
             <img
               src={HERO_IMAGE.src}
-              alt="A doctor with a stethoscope beside an illustration of the digestive system"
+              alt="A smiling doctor in a white coat with a stethoscope, arms crossed, beside a glowing illustration of the stomach and intestines"
               width={HERO_IMAGE.width}
               height={HERO_IMAGE.height}
               fetchPriority="high"
-              className="block h-auto w-full rounded-3xl object-cover shadow-soft-lg ring-1 ring-primary/10"
+              className="block h-auto w-full rounded-3xl object-cover object-[78%_center] lg:h-full shadow-soft-lg ring-1 ring-primary/10"
             />
           </Reveal>
         </div>
