@@ -71,7 +71,7 @@ export default function CourseDetail() {
 
   if (status !== 'ready') {
     return (
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-5 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 sm:py-24 lg:px-6">
         <CourseFeedState status={status} error={error} onRetry={retry} />
       </section>
     )
@@ -114,7 +114,7 @@ function CourseDetailView({ course }) {
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 -z-10 h-96 w-96 rounded-full bg-[#14B8A6]/25 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-96 w-96 rounded-full bg-[#0F7F86]/30 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-5 lg:grid-cols-[7fr_5fr] lg:gap-14 lg:px-6 lg:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-5 sm:py-12 lg:grid-cols-[7fr_5fr] lg:gap-14 lg:px-6 lg:py-16">
           <div>
             <Breadcrumb tone="dark" items={[{ label: 'Courses', to: '/courses' }, { label: course.name }]} />
 
@@ -146,10 +146,10 @@ function CourseDetailView({ course }) {
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
               <a
                 href="#apply"
-                className={`inline-flex h-13 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-8 text-lg font-semibold text-white shadow-lg shadow-primary/30 transition duration-300 ease-out hover:-translate-y-0.5 ${onDarkFocusRing}`}
+                className={`inline-flex h-13 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-8 text-base active:scale-[0.98] sm:text-lg font-semibold text-white shadow-lg shadow-primary/30 transition duration-300 ease-out hover:-translate-y-0.5 ${onDarkFocusRing}`}
               >
                 Apply now <span aria-hidden="true">→</span>
               </a>
@@ -166,13 +166,13 @@ function CourseDetailView({ course }) {
 
       {/* ── Body: content + sticky apply card ── */}
       <section className="relative isolate bg-linear-to-b from-[#F4FBFA] via-white to-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-5 lg:grid-cols-[7fr_5fr] lg:gap-12 lg:px-6 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-5 sm:py-14 lg:grid-cols-[7fr_5fr] lg:gap-12 lg:px-6 lg:py-20">
           {/* Left column */}
-          <div className="grid min-w-0 gap-12">
+          <div className="grid min-w-0 gap-10 sm:gap-12">
             {glance.length > 0 && (
-              <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 max-sm:[&>*:last-child:nth-child(odd)]:col-span-2">
                 {glance.map((g) => (
-                  <div key={g.label} className="rounded-2xl bg-white p-4 shadow-soft ring-1 ring-primary/10">
+                  <div key={g.label} className="min-w-0 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-primary/10">
                     <dt className="text-xs font-semibold tracking-wider text-text/50 uppercase">{g.label}</dt>
                     <dd className="mt-1 text-base font-semibold text-secondary">{g.value}</dd>
                   </div>
@@ -188,7 +188,7 @@ function CourseDetailView({ course }) {
 
             {details?.highlights.length > 0 && (
               <Block title="Program highlights">
-                <ul className="grid gap-3 rounded-2xl bg-white p-6 shadow-soft ring-1 ring-primary/10 sm:grid-cols-2">
+                <ul className="grid gap-3 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-primary/10 sm:grid-cols-2 sm:p-6">
                   {details.highlights.map((h, i) => (
                     <li key={`${i}-${h}`} className="flex items-start gap-3 text-base leading-relaxed text-text/80">
                       <CheckDot />
@@ -205,7 +205,7 @@ function CourseDetailView({ course }) {
                   {details.whatYouLearn.map((w, i) => (
                     <article
                       key={w.id ?? i}
-                      className="relative overflow-hidden rounded-2xl bg-white p-6 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                      className="relative overflow-hidden rounded-2xl bg-white p-5 shadow-soft ring-1 sm:p-6 ring-primary/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                     >
                       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-[#14B8A6] to-[#0F7F86]" />
                       <span
@@ -246,7 +246,7 @@ function CourseDetailView({ course }) {
             )}
 
             <Block title="Accreditation">
-              <div className="rounded-2xl bg-secondary p-6 text-white">
+              <div className="rounded-2xl bg-secondary p-5 text-white sm:p-6">
                 <p className="text-base leading-relaxed text-white/85">
                   Medical Global Academy holds Dual CPD &amp; Provider of Training Excellence status with The CPD
                   Standards Office, and is an accredited professional training institution with the American Council
@@ -270,14 +270,14 @@ function CourseDetailView({ course }) {
           {/* Right column: fees + apply form (sticky on large screens) */}
           <aside className="lg:sticky lg:top-28 lg:self-start" id="apply">
             <div className="overflow-hidden rounded-3xl bg-white shadow-soft-lg ring-1 ring-primary/10">
-              <div className="bg-linear-to-br from-[#0B1F3A] to-[#0A3B47] p-6 text-white">
+              <div className="bg-linear-to-br from-[#0B1F3A] to-[#0A3B47] p-5 text-white sm:p-6">
                 <p className="text-xs font-semibold tracking-[0.18em] text-[#5EEAD4] uppercase">Registration fee</p>
-                <p className="mt-1 font-display text-4xl font-medium">{fee || 'On request'}</p>
+                <p className="mt-1 font-display text-3xl font-medium sm:text-4xl">{fee || 'On request'}</p>
                 {totalFee && <p className="mt-2 text-sm text-white/75">Total programme cost {totalFee}</p>}
               </div>
 
-              <div className="p-6">
-                <h2 className="font-display text-xl font-medium text-primary">Apply for this programme</h2>
+              <div className="p-5 sm:p-6">
+                <h2 className="font-display text-xl leading-snug font-medium text-primary">Apply for this programme</h2>
                 <p className="mt-1 text-sm text-text/70">
                   Fill the form and our team will contact you with course details, batch dates and eligibility.
                 </p>
@@ -285,7 +285,7 @@ function CourseDetailView({ course }) {
 
                 <a
                   href={COUNSELLOR_PHONE_HREF}
-                  className={`mt-5 block rounded-xl bg-[#F4FBFA] px-4 py-3 text-center text-sm font-semibold text-primary transition hover:bg-[#E6F7F5] ${focusRing}`}
+                  className={`mt-5 flex min-h-12 items-center justify-center rounded-xl bg-[#F4FBFA] px-4 py-3 text-center text-sm font-semibold text-primary transition hover:bg-[#E6F7F5] ${focusRing}`}
                 >
                   Or call {COUNSELLOR_PHONE_DISPLAY}
                 </a>
@@ -331,7 +331,7 @@ function ExpandableText({ text, max = 420 }) {
           aria-expanded={expanded}
           aria-controls={id}
           onClick={() => setExpanded((v) => !v)}
-          className={`mt-3 inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-[#0F7F86] hover:text-primary ${focusRing}`}
+          className={`mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-full text-sm font-semibold text-[#0F7F86] hover:text-primary ${focusRing}`}
         >
           {expanded ? 'Read less' : 'Read more'}
           <Chevron className={`transition-transform duration-300 motion-reduce:transition-none ${expanded ? 'rotate-180' : ''}`} />
@@ -375,7 +375,7 @@ function Curriculum({ modules, unlocked, onUnlockClick }) {
               <li
                 key={panelId}
                 aria-disabled="true"
-                className="flex items-center gap-4 rounded-2xl bg-white/60 px-5 py-4 opacity-60 ring-1 ring-text/10"
+                className="flex items-center gap-3 rounded-2xl bg-white/60 px-4 py-4 opacity-60 sm:gap-4 sm:px-5 ring-1 ring-text/10"
               >
                 {number}
                 <span className="min-w-0 flex-1">
@@ -402,7 +402,7 @@ function Curriculum({ modules, unlocked, onUnlockClick }) {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className={`flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left ${focusRing}`}
+                  className={`flex min-h-16 w-full items-center gap-3 rounded-2xl px-4 py-4 text-left sm:gap-4 sm:px-5 ${focusRing}`}
                 >
                   {number}
                   <span className="min-w-0 flex-1">
@@ -420,7 +420,7 @@ function Curriculum({ modules, unlocked, onUnlockClick }) {
                 </button>
               </h3>
               {isOpen && m.lessons.length > 0 && (
-                <ul id={panelId} className="grid gap-2.5 px-5 pb-5 pl-[4.25rem]">
+                <ul id={panelId} className="grid gap-2.5 px-4 pb-5 pl-[3.75rem] sm:px-5 sm:pl-[4.25rem]">
                   {m.lessons.map((lesson, j) => (
                     <li key={`${j}-${lesson}`} className="flex items-start gap-2.5 text-sm leading-relaxed text-text/80">
                       <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#14B8A6]" />
@@ -435,7 +435,7 @@ function Curriculum({ modules, unlocked, onUnlockClick }) {
       </ol>
 
       {lockedCount > 0 && (
-        <div className="mt-4 flex flex-col items-start gap-3 rounded-2xl border border-dashed border-gold-light bg-gold-light/15 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col items-stretch gap-3 rounded-2xl border border-dashed border-gold-light bg-gold-light/15 p-4 sm:items-center sm:p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2.5 text-sm font-semibold text-secondary">
             <LockIcon />
             {lockedCount} more {lockedCount === 1 ? 'module is' : 'modules are'} locked. Fill the form to unlock.
@@ -443,7 +443,7 @@ function Curriculum({ modules, unlocked, onUnlockClick }) {
           <button
             type="button"
             onClick={onUnlockClick}
-            className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-5 text-sm font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
+            className={`inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r sm:h-11 sm:w-auto from-[#14B8A6] to-[#0F7F86] px-5 text-sm font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
           >
             Unlock full curriculum <span aria-hidden="true">→</span>
           </button>
@@ -457,7 +457,7 @@ function WorkshopPanel({ part, index }) {
   const dark = index % 2 === 1
   return (
     <div
-      className={`rounded-2xl p-6 ring-1 ${
+      className={`rounded-2xl p-5 ring-1 sm:p-6 ${
         dark ? 'bg-secondary text-white ring-secondary' : 'bg-white shadow-soft ring-primary/10'
       }`}
     >

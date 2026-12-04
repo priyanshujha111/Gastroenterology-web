@@ -24,6 +24,20 @@ const SITE = 'gastroenterologynow'
 const LEADS_TABLE = 'leads' // storage table; API routes keep the /api/enquiry naming
 const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGIN.split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean)
 
+// Known site domains -> short label stored in leads.site (one backend serves all of them).
+const SITE_BY_HOST = {
+  'gastroenterologycoursess.com': 'gastroenterology',
+  'www.gastroenterologycoursess.com': 'gastroenterology',
+  'neurologycoursess.com': 'neurology',
+  'www.neurologycoursess.com': 'neurology',
+  'oncologycourses.com': 'oncology',
+  'www.oncologycourses.com': 'oncology',
+  'cardiologycoursess.com': 'cardiology',
+  'www.cardiologycoursess.com': 'cardiology',
+  'surgerycoursess.com': 'surgery',
+  'www.surgerycoursess.com': 'surgery',
+}
+
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT) || 3306,
@@ -147,6 +161,23 @@ function requireAdminKey(req, res, next) {
   next()
 }
 
+// Which site a request came from: Origin hostname first, else Host (port stripped).
+// Unknown hosts (e.g. localhost) return the raw hostname, capped to fit leads.site VARCHAR(50).
+function siteFromRequest(req) {
+  let host = ''
+  const origin = req.headers.origin
+  if (origin && origin !== 'null') {
+    try {
+      host = new URL(origin).hostname
+    } catch {
+      host = ''
+    }
+  }
+  if (!host) host = String(req.headers.host || '').replace(/:\d+$/, '')
+  host = host.trim().toLowerCase().replace(/\.$/, '')
+  return SITE_BY_HOST[host] || host.slice(0, 50) || 'unknown'
+}
+
 // Quote a CSV cell; neutralise values Excel would run as a formula.
 function csvCell(value) {
   if (value === null || value === undefined) return ''
@@ -172,7 +203,7 @@ async function sendAlertEmail(e) {
   const mailer = await getMailer()
   if (!mailer) return
   const lines = [
-    `New enquiry from ${SITE}`,
+    `New enquiry from ${e.site}`,
     '',
     `Doctor name:           ${e.doctor_name}`,
     `Email:                 ${e.email}`,
@@ -257,7 +288,7 @@ app.post('/api/enquiry', enquiryLimiter, (req, res, next) => {
     country: d.country,
     course_programme: d.course_programme,
     highest_qualification: d.highest_qualification,
-    site: SITE,
+    site: siteFromRequest(req),
     ip_address: req.ip || null,
   }
   let lead

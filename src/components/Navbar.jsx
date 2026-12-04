@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import LoginModal from './LoginModal.jsx'
-import SignUpModal from './SignUpModal.jsx'
+import EnquiryModal from './EnquiryModal.jsx'
 
 // Shared Medical Global Academy parent logo (real asset, not placeholder content).
 const LOGO_URL = 'https://medicalglobalacademy.com/wp-content/uploads/2026/08/logo_new.png'
@@ -32,8 +31,8 @@ const desktopLinkClass = ({ isActive }) =>
    }`
 
 const mobileLinkClass = ({ isActive }) =>
-  `flex items-center justify-between py-4 text-base font-medium tracking-wide transition-colors ${focusRing} ${
-    isActive ? 'text-primary' : 'text-text/85 hover:text-primary'
+  `flex min-h-12 items-center justify-between py-3.5 text-base font-medium tracking-wide transition-colors ${focusRing} ${
+    isActive ? 'text-primary' : 'text-text/85 hover:text-primary active:text-primary'
   }`
 
 /**
@@ -47,16 +46,16 @@ export default function Navbar() {
   // The menu is "open for a path", so it closes automatically on route change.
   const [menuPath, setMenuPath] = useState(null)
   const menuOpen = menuPath === pathname
-  const [modal, setModal] = useState(null) // null | 'login' | 'signup'
+  const [enquiryOpen, setEnquiryOpen] = useState(false)
   const [logoFailed, setLogoFailed] = useState(false)
   const toggleRef = useRef(null)
   const headerRef = useRef(null)
 
   const closeMenu = () => setMenuPath(null)
   const toggleMenu = () => setMenuPath((p) => (p === pathname ? null : pathname))
-  const openModal = (kind) => {
+  const openEnquiry = () => {
     closeMenu()
-    setModal(kind)
+    setEnquiryOpen(true)
   }
 
   useEffect(() => {
@@ -109,10 +108,10 @@ export default function Navbar() {
       >
         <nav
           aria-label="Main"
-          className="mx-auto flex max-w-7xl items-center gap-6 px-4 xl:gap-10 py-4 sm:px-5 md:py-5 lg:px-6"
+          className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-6 sm:px-5 sm:py-4 md:py-5 lg:px-6 xl:gap-10"
         >
           {/* Logo + wordmark */}
-          <Link to="/" className={`flex min-w-0 shrink-0 items-center gap-3 rounded-md ${focusRing}`}>
+          <Link to="/" className={`flex min-w-0 items-center gap-2.5 rounded-md sm:shrink-0 sm:gap-3 ${focusRing}`}>
             {logoFailed ? (
               <span
                 aria-hidden="true"
@@ -121,7 +120,7 @@ export default function Navbar() {
                 MGA
               </span>
             ) : (
-              <img src={LOGO_URL} alt="" onError={() => setLogoFailed(true)} className="h-10 w-auto" />
+              <img src={LOGO_URL} alt="" onError={() => setLogoFailed(true)} className="h-9 w-auto shrink-0 sm:h-10" />
             )}
             <span className="flex min-w-0 flex-col leading-none">
               <span className="truncate font-display text-base font-semibold text-text sm:text-lg">
@@ -144,22 +143,14 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* Desktop auth: Login text link + Sign Up anchor button */}
+          {/* Desktop CTA: opens the enquiry modal */}
           <div className="ml-auto hidden items-center gap-5 lg:flex xl:gap-6">
-            {/* Styled as a text link; it's a <button> because it opens a modal, not a page. */}
             <button
               type="button"
-              onClick={() => openModal('login')}
-              className={`rounded-md py-2 text-sm whitespace-nowrap font-medium tracking-wider text-text transition-colors hover:text-primary ${focusRing}`}
-            >
-              Login
-            </button>
-            <button
-              type="button"
-              onClick={() => openModal('signup')}
+              onClick={openEnquiry}
               className={`rounded-lg bg-primary px-5 py-2.5 text-sm whitespace-nowrap font-semibold tracking-wide text-white transition hover:bg-primary-dark ${focusRing}`}
             >
-              Sign Up
+              Enquire Now
             </button>
           </div>
 
@@ -171,7 +162,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className={`-mr-1 ml-auto rounded-md p-1 text-text transition-colors hover:text-primary lg:hidden ${focusRing}`}
+            className={`-mr-2 ml-auto shrink-0 rounded-md p-2 text-text transition-colors hover:text-primary active:bg-support lg:hidden ${focusRing}`}
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -208,17 +199,10 @@ export default function Navbar() {
               <div className="mt-4 flex flex-col gap-3 border-t border-support pt-5">
                 <button
                   type="button"
-                  onClick={() => openModal('login')}
-                  className={`w-full rounded-lg border border-secondary/40 px-5 py-3 font-medium tracking-wide text-secondary transition-colors hover:border-secondary hover:bg-secondary/5 ${focusRing}`}
-                >
-                  Login
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openModal('signup')}
+                  onClick={openEnquiry}
                   className={`w-full rounded-lg bg-primary px-5 py-3 font-semibold tracking-wide text-white transition hover:bg-primary-dark ${focusRing}`}
                 >
-                  Sign Up
+                  Enquire Now
                 </button>
               </div>
             </div>
@@ -226,12 +210,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {modal === 'login' && (
-        <LoginModal open onClose={() => setModal(null)} onSwitchToSignUp={() => setModal('signup')} />
-      )}
-      {modal === 'signup' && (
-        <SignUpModal open onClose={() => setModal(null)} onSwitchToLogin={() => setModal('login')} />
-      )}
+      {enquiryOpen && <EnquiryModal open onClose={() => setEnquiryOpen(false)} />}
     </>
   )
 }

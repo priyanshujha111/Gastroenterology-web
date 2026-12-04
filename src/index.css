@@ -57,6 +57,26 @@
     font-family: var(--font-sans);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    /* Long emails / URLs / course names wrap instead of pushing the page sideways on phones. */
+    overflow-wrap: break-word;
+  }
+
+  /* Headings: balanced line breaks so short titles don't leave a single orphaned word on mobile. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Touch devices: no 300ms tap delay, and a soft brand-tinted tap flash instead of the default
+     grey box. (Tailwind v4 already limits hover: styles to devices that can hover, so hover
+     lifts never "stick" after a tap.) */
+  a,
+  button,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
   }
 
   :focus-visible {

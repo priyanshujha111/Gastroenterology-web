@@ -42,11 +42,11 @@ const staticGroups = [
 ]
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
-const linkClass = `group inline-flex items-start gap-2 rounded text-base text-text/80 transition-colors hover:text-primary ${focusRing}`
+const linkClass = `group inline-flex items-start gap-2 rounded py-1 text-base text-text/80 transition-colors hover:text-primary ${focusRing}`
 
 function LinkList({ links }) {
   return (
-    <ul className="mt-4 grid gap-2.5">
+    <ul className="mt-4 grid gap-1">
       {links.map((l) => (
         <li key={l.to}>
           <Link to={l.to} className={linkClass}>
@@ -62,7 +62,7 @@ function LinkList({ links }) {
 function Card({ title, children }) {
   return (
     <section className="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 sm:p-8">
-      <h2 className="font-display text-2xl leading-snug font-medium text-primary">{title}</h2>
+      <h2 className="font-display text-xl leading-snug font-medium text-primary sm:text-2xl">{title}</h2>
       {children}
     </section>
   )
@@ -139,10 +139,10 @@ export default function Sitemap() {
       {/* Header band (same pattern as the legal pages) */}
       <section className="relative isolate overflow-hidden bg-linear-to-b from-support to-transparent">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-5 md:pt-24 md:pb-14 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 pt-10 pb-10 sm:px-5 sm:pt-16 md:pt-24 md:pb-14 lg:px-6">
           <Breadcrumb items={[{ label: 'Sitemap' }]} />
-          <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Navigate</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight font-medium text-primary md:text-5xl">Sitemap</h1>
+          <p className="mt-5 text-xs font-semibold tracking-[0.2em] text-secondary uppercase sm:mt-6">Navigate</p>
+          <h1 className="mt-3 font-display text-3xl leading-tight font-medium text-primary sm:text-4xl md:text-5xl">Sitemap</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-text/70 md:text-lg">
             Every page on our website in one place: courses, faculty, support and policies.
           </p>

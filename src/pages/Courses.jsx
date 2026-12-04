@@ -69,7 +69,7 @@ export default function Courses() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-linear-to-br from-[#0B1F3A] via-[#0C2A44] to-[#0A3B47] text-white">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 -z-10 h-96 w-96 rounded-full bg-[#14B8A6]/25 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-5 lg:px-6 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-5 sm:py-14 lg:px-6 lg:py-20">
           <Breadcrumb tone="dark" items={[{ label: 'Courses' }]} />
           <h1 className="mt-5 font-display text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
             Gastroenterology programmes for doctors
@@ -82,8 +82,8 @@ export default function Courses() {
 
       {/* Listing */}
       <section className="bg-linear-to-b from-[#F4FBFA] via-white to-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-5 lg:px-6 lg:py-20">
-          <p className="mb-8 max-w-3xl border-l-2 border-primary/30 pl-3 text-xs leading-relaxed text-pretty text-text/60">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-5 sm:py-14 lg:px-6 lg:py-20">
+          <p className="mb-6 max-w-3xl border-l-2 border-primary/30 pl-3 text-sm leading-relaxed sm:mb-8 sm:text-xs text-pretty text-text/60">
             Please Note: This is not a 2-year Government PG Diploma program. The course is a professional
             upskilling/certification 1-Year program designed for eligible medical professionals.
           </p>
@@ -109,7 +109,7 @@ export default function Courses() {
                         aria-pressed={active}
                         disabled={type !== 'All' && count === 0}
                         onClick={() => setActiveType(type)}
-                        className={`h-10 shrink-0 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50 ${focusRing} ${
+                        className={`h-11 shrink-0 rounded-full px-4 text-sm font-semibold whitespace-nowrap sm:h-10 sm:px-5 transition disabled:cursor-not-allowed disabled:opacity-50 ${focusRing} ${
                           active
                             ? 'bg-primary text-white shadow-soft'
                             : 'bg-white text-secondary ring-1 ring-primary/15 hover:bg-[#F4FBFA]'
@@ -141,7 +141,7 @@ export default function Courses() {
                       type="button"
                       onClick={clearSearch}
                       aria-label="Clear search"
-                      className={`absolute top-1/2 right-1.5 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-text/60 transition hover:bg-[#F4FBFA] hover:text-text ${focusRing}`}
+                      className={`absolute top-1/2 right-1 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-text/60 transition hover:bg-[#F4FBFA] hover:text-text ${focusRing}`}
                     >
                       <CloseIcon />
                     </button>
@@ -155,7 +155,7 @@ export default function Courses() {
               </p>
 
               {visible.length > 0 ? (
-                <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                <ul className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                   {visible.map((course) => (
                     <li key={course.id ?? course.slug}>
                       <CourseListCard course={course} />
@@ -175,7 +175,7 @@ export default function Courses() {
                   <button
                     type="button"
                     onClick={clearAll}
-                    className={`mt-6 h-10 rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-soft transition hover:bg-primary-dark ${focusRing}`}
+                    className={`mt-6 h-11 rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-soft transition hover:bg-primary-dark ${focusRing}`}
                   >
                     Clear search and filters
                   </button>
@@ -259,7 +259,7 @@ function CourseListCard({ course }) {
           </span>
         </div>
 
-        <h2 className="mt-4 text-xl leading-snug font-bold text-[#0B1F3A]">{course.name}</h2>
+        <h2 className="mt-4 text-lg leading-snug font-bold text-[#0B1F3A] sm:text-xl">{course.name}</h2>
 
         {course.description && (
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-text/70">{course.description}</p>
@@ -267,7 +267,7 @@ function CourseListCard({ course }) {
 
         <Link
           to={`/courses/${course.slug}`}
-          className={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-sm font-bold text-[#F26B3A] transition hover:gap-2.5 ${focusRing}`}
+          className={`mt-auto inline-flex min-h-11 items-center gap-1.5 self-start rounded pt-4 text-sm font-bold text-[#F26B3A] transition hover:gap-2.5 ${focusRing}`}
         >
           View program <span aria-hidden="true">→</span>
         </Link>

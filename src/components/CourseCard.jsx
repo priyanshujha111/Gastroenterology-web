@@ -27,8 +27,8 @@ export default function CourseCard({ course }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-8">
-      <h3 className="font-display text-xl leading-snug font-medium text-primary">{name}</h3>
+      <div className="flex flex-1 flex-col p-5 sm:p-6 xl:p-8">
+      <h3 className="font-display text-lg leading-snug font-medium text-primary sm:text-xl">{name}</h3>
 
       {mode && (
         <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-secondary">{mode}</p>
@@ -36,7 +36,7 @@ export default function CourseCard({ course }) {
 
       {/* auto-fit: two columns when the card is wide enough, stacked when it is narrow
           (e.g. the 4-up Home grid), so long labels like "Registration fee" never overflow. */}
-      <dl className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-4 rounded-2xl bg-bg p-4 text-sm">
+      <dl className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-4 rounded-2xl bg-bg p-4 text-sm">
         <div>
           <dt className="text-xs uppercase tracking-wider text-text/70">Duration</dt>
           <dd className="mt-1 font-medium text-text">{duration ?? '—'}</dd>
@@ -47,17 +47,17 @@ export default function CourseCard({ course }) {
         </div>
       </dl>
 
-      <div className="mt-auto pt-8">
+      <div className="mt-auto pt-6 sm:pt-8">
         {url ? (
           <Link
             to={url}
-            className={`inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg ${focusRing}`}
+            className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white shadow-soft active:scale-[0.98] sm:w-auto transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg ${focusRing}`}
           >
             View details
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
           </Link>
         ) : (
-          <span className="inline-flex h-12 cursor-not-allowed items-center rounded-xl bg-primary/40 px-6 text-sm font-semibold text-white">
+          <span className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center rounded-xl sm:w-auto bg-primary/40 px-6 text-sm font-semibold text-white">
             Details coming soon
           </span>
         )}

@@ -27,13 +27,13 @@ const ITEMS = [
 function Stat({ label, icon, target, run }) {
   const value = useCountUp(target, run)
   return (
-    <li className="flex min-w-0 flex-col items-center rounded-2xl border border-white/10 bg-white/5 px-3 py-5 text-center transition-colors duration-300 hover:border-[#5EEAD4]/40 hover:bg-white/10 motion-reduce:transition-none">
+    <li className="flex min-w-0 flex-col items-center rounded-2xl border border-white/10 bg-white/5 px-2 py-4 text-center sm:px-3 sm:py-5 transition-colors duration-300 hover:border-[#5EEAD4]/40 hover:bg-white/10 motion-reduce:transition-none">
       <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#14B8A6]/15 text-[#5EEAD4] ring-1 ring-[#14B8A6]/30">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d={icon} />
         </svg>
       </span>
-      <p className="mt-4 font-display text-3xl leading-none font-semibold tracking-tight tabular-nums md:text-4xl lg:text-3xl xl:text-4xl">
+      <p className="mt-4 font-display text-2xl leading-none font-semibold tracking-tight tabular-nums sm:text-3xl md:text-4xl lg:text-3xl xl:text-4xl">
         {target == null ? (
           <span aria-hidden="true" className="inline-block h-[1em] w-16 animate-pulse rounded-md bg-white/15 align-middle motion-reduce:animate-none" />
         ) : (
@@ -59,7 +59,7 @@ export default function GlanceStats({ className = '' }) {
     <div
       ref={ref}
       aria-busy={!counts}
-      className={`relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-[#0B1F3A] via-[#0C2A44] to-[#0A3B47] p-6 text-white shadow-soft-lg ring-1 ring-[#14B8A6]/20 sm:p-8 ${className}`}
+      className={`relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-[#0B1F3A] via-[#0C2A44] to-[#0A3B47] p-5 text-white shadow-soft-lg ring-1 ring-[#14B8A6]/20 sm:p-8 ${className}`}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[#14B8A6]/70 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 -z-10 h-64 w-64 rounded-full bg-[#14B8A6]/20 blur-3xl" />

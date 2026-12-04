@@ -125,11 +125,11 @@ export default function LegalPage({
       {/* Header band */}
       <section className="relative isolate overflow-hidden bg-linear-to-b from-support to-transparent">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-5 md:pt-24 md:pb-14 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 pt-10 pb-10 sm:px-5 sm:pt-16 md:pt-24 md:pb-14 lg:px-6">
           <Breadcrumb items={[{ label: title }]} />
 
           <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Legal</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight font-medium text-primary md:text-5xl">{title}</h1>
+          <h1 className="mt-3 font-display text-3xl leading-tight font-medium text-primary sm:text-4xl md:text-5xl">{title}</h1>
           {intro && <p className="mt-4 max-w-2xl text-base leading-relaxed text-text/70 md:text-lg">{intro}</p>}
           {lastUpdated && (
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-medium text-text/70 shadow-soft ring-1 ring-primary/10">
@@ -140,7 +140,7 @@ export default function LegalPage({
       </section>
 
       {/* Body: contents list + text. 375/768px: stacked · 1024px+: sticky 18rem contents column. */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-6 pb-24 sm:px-5 md:pb-32 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-14 lg:px-6">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 pt-6 sm:gap-10 pb-16 sm:px-5 sm:pb-24 md:pb-32 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-14 lg:px-6">
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <nav aria-label={contentsLabel} className="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10">
             <p className="font-display text-base font-medium text-primary">Contents</p>
@@ -149,7 +149,7 @@ export default function LegalPage({
                 <li key={s.title}>
                   <a
                     href={`#${sectionId(i)}`}
-                    className={`block rounded-lg px-3 py-1.5 text-sm text-text/70 transition-colors hover:bg-support hover:text-primary ${focusRing}`}
+                    className={`block rounded-lg px-3 py-2.5 text-sm text-text/70 lg:py-1.5 transition-colors hover:bg-support hover:text-primary ${focusRing}`}
                   >
                     {s.title}
                   </a>
@@ -160,7 +160,7 @@ export default function LegalPage({
         </aside>
 
         <article className="min-w-0">
-          <div className="grid gap-6">
+          <div className="grid gap-4 sm:gap-6">
             {sections.map((s, i) => (
               <section
                 key={s.title}
@@ -168,7 +168,7 @@ export default function LegalPage({
                 aria-labelledby={`${sectionId(i)}-title`}
                 className="scroll-mt-28 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 sm:p-8"
               >
-                <h2 id={`${sectionId(i)}-title`} className="font-display text-2xl leading-snug font-medium text-primary">
+                <h2 id={`${sectionId(i)}-title`} className="font-display text-xl leading-snug sm:text-2xl font-medium text-primary">
                   {s.title}
                 </h2>
                 <div className="mt-4">
@@ -182,12 +182,12 @@ export default function LegalPage({
 
           {/* Contact card */}
           {email && (
-            <div className="mt-10 rounded-3xl bg-linear-to-b from-support to-support/40 p-6 ring-1 ring-primary/10 sm:p-8">
+            <div className="mt-8 rounded-3xl bg-linear-to-b from-support sm:mt-10 to-support/40 p-6 ring-1 ring-primary/10 sm:p-8">
               <p className="font-display text-xl font-medium text-primary">{contactTitle}</p>
               <p className="mt-2 text-base leading-relaxed text-text/75">Write to us and we will get back to you.</p>
               <a
                 href={`mailto:${email}`}
-                className={`mt-5 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg ${focusRing}`}
+                className={`mt-5 inline-flex min-h-12 max-w-full items-center justify-center rounded-xl bg-primary px-5 py-3 text-center font-semibold break-all text-white sm:px-6 shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg ${focusRing}`}
               >
                 {email}
               </a>

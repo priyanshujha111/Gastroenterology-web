@@ -13,7 +13,7 @@ export default function DoctorCard({ doctor }) {
 
   return (
     <article className="flex h-full flex-col items-center rounded-3xl bg-white p-6 text-center shadow-soft ring-1 ring-primary/5 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg">
-      <h3 className="font-display text-xl font-semibold text-text">
+      <h3 className="font-display text-lg leading-snug font-semibold text-text sm:text-xl">
         <Placeholder>{name}</Placeholder>
       </h3>
 
@@ -41,7 +41,7 @@ export default function DoctorCard({ doctor }) {
             {focusAreas.map((area, i) => (
               <li
                 key={i}
-                className="rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white"
+                className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"
               >
                 <Placeholder>{area}</Placeholder>
               </li>

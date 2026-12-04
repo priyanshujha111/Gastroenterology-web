@@ -49,7 +49,7 @@ export default function FaqSection() {
 
   return (
     <section className="relative">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-5 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:px-6">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:px-6">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             eyebrow="FAQ"
@@ -60,7 +60,7 @@ export default function FaqSection() {
             }
             intro="Quick answers before you enrol."
           />
-          <div className="relative isolate mt-8 overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-dark p-6 text-white shadow-soft-lg md:p-7">
+          <div className="relative isolate mt-6 overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-dark p-5 text-white shadow-soft-lg sm:mt-8 sm:p-6 md:p-7">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-light/70 to-transparent" />
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-20 -z-10 h-56 w-56 rounded-full bg-secondary/40 blur-3xl" />
             <p className="font-display text-xl font-medium">Not sure which programme fits?</p>
@@ -70,7 +70,7 @@ export default function FaqSection() {
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
-              className={`mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold whitespace-nowrap text-primary shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-support hover:shadow-soft-lg ${onDarkFocusRing}`}
+              className={`mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold whitespace-nowrap text-primary active:scale-[0.98] sm:mt-6 sm:w-auto shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-support hover:shadow-soft-lg ${onDarkFocusRing}`}
             >
               Get in touch
             </button>
@@ -79,7 +79,7 @@ export default function FaqSection() {
         </Reveal>
 
         <Reveal delay={150}>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4">
             {faqs.map((f, i) => (
               <FaqItem
                 key={f.question}
@@ -125,11 +125,11 @@ export function FaqItem({ id, index, question, answer, open, onToggle }) {
           aria-expanded={open}
           aria-controls={`${id}-answer`}
           onClick={onToggle}
-          className={`flex w-full items-center gap-4 rounded-2xl py-5 pr-5 pl-5 text-left font-display text-lg leading-snug font-medium text-primary sm:pr-6 sm:pl-6 ${focusRing}`}
+          className={`flex min-h-14 w-full items-center gap-3 rounded-2xl py-4 pr-4 pl-4 text-left font-display text-base leading-snug font-medium text-primary sm:gap-4 sm:py-5 sm:pr-6 sm:pl-6 sm:text-lg ${focusRing}`}
         >
           <span
             aria-hidden="true"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary font-sans text-sm font-semibold text-gold-light tabular-nums"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary font-sans text-xs sm:h-9 sm:w-9 sm:text-sm font-semibold text-gold-light tabular-nums"
           >
             {String(index + 1).padStart(2, '0')}
           </span>
@@ -155,7 +155,7 @@ export function FaqItem({ id, index, question, answer, open, onToggle }) {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="pr-6 pb-6 pl-5 text-base leading-relaxed text-text/80 sm:pl-19">{answer}</p>
+          <p className="pr-5 pb-5 pl-4 text-base leading-relaxed text-text/80 sm:pr-6 sm:pb-6 sm:pl-19">{answer}</p>
         </div>
       </div>
     </div>

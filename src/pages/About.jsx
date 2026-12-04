@@ -21,7 +21,7 @@ import {
  * About page.
  * Layout rule for this file: every structural layout is a plain grid or flex with an explicit
  * responsive breakdown. `absolute` is only used for decorative glows / hairlines / ribbon art.
- * Every section uses py-16 md:py-20 (the hero keeps pt-12 because it sits under the navbar; the
+ * Every section uses py-12 sm:py-16 md:py-20 (the hero keeps pt-12 because it sits under the navbar; the
  * Faculty strip uses pb only because it shares a divider with the Why MGA section above it).
  */
 
@@ -29,8 +29,8 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 const onDarkFocusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
 // Shared buttons (same styles as Home / Doctors).
-const primaryButton = `group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-7 font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`
-const secondaryButton = `group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold text-secondary shadow-soft ring-1 ring-secondary/20 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`
+const primaryButton = `group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing} active:scale-[0.98] sm:w-auto`
+const secondaryButton = `group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold text-secondary shadow-soft ring-1 ring-secondary/20 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing} active:scale-[0.98] sm:w-auto`
 
 function Icon({ path, className = 'h-6 w-6', strokeWidth = 1.5 }) {
   return (
@@ -180,17 +180,17 @@ export default function About() {
         <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
         <RibbonTrace className="-z-10 text-primary-light opacity-40" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:items-stretch px-4 pt-12 pb-16 sm:px-5 md:pb-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:items-stretch px-4 pt-12 pb-12 sm:px-5 sm:pb-16 md:pb-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
           <div className="min-w-0">
             <Reveal>
               <Breadcrumb items={[{ label: 'About Us' }]} />
 
-              <Eyebrow className="mt-6">About Us</Eyebrow>
-              <h1 className="mt-6 font-display text-4xl leading-[1.05] font-normal tracking-tight text-text sm:text-5xl md:text-6xl">
+              <Eyebrow className="mt-5 sm:mt-6">About Us</Eyebrow>
+              <h1 className="mt-5 font-display text-4xl leading-[1.08] sm:mt-6 sm:leading-[1.05] font-normal tracking-tight text-text sm:text-5xl md:text-6xl">
                 About Medical
                 <strong className="block font-semibold text-primary">Global Academy</strong>
               </h1>
-              <ul aria-label="Our promise" className="mt-8 flex flex-wrap gap-2">
+              <ul aria-label="Our promise" className="mt-6 flex flex-wrap gap-2 sm:mt-8">
                 {promiseChips.map((label) => (
                   <li
                     key={label}
@@ -206,11 +206,11 @@ export default function About() {
             </Reveal>
 
             {/* Lead story (verified MGA copy). */}
-            <Reveal delay={100} className="relative mt-10 rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
+            <Reveal delay={100} className="relative mt-8 rounded-3xl sm:mt-10 bg-white p-6 sm:p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
               <span aria-hidden="true" className="pointer-events-none absolute -top-4 left-8 select-none font-display text-7xl leading-none text-primary/20">
                 &ldquo;
               </span>
-              <p className="text-lg leading-relaxed text-text md:text-xl">
+              <p className="text-base leading-relaxed text-text sm:text-lg md:text-xl">
                 Medical Global Academy (MGA) is an online medical education platform designed for practising doctors who
                 want to continue learning while managing their professional responsibilities. Active since 2020, MGA
                 offers professional courses and fellowships for eligible medical professionals, helping them upskill and advance
@@ -238,7 +238,7 @@ export default function About() {
 
       {/* 3 ── What we offer: 2-column grid. Text + button left, three offering cards right.
              375px: stacked, cards 1 per row · 768px: stacked, cards 3 across · 1024px+: 1/3 text, 2/3 cards. */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
           <Reveal className="min-w-0">
             <SectionHeading eyebrow="Programmes" title={<>What we <strong>offer</strong></>} />
@@ -268,7 +268,7 @@ export default function About() {
              · 1280px+: 4 + 4. */}
       <section className="relative isolate overflow-hidden bg-linear-to-b from-transparent via-support/60 to-transparent">
         <div aria-hidden="true" className="pointer-events-none absolute top-1/4 -right-40 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-5 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:px-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:px-6">
           <Reveal className="min-w-0">
             <SectionHeading eyebrow="Specialties" title={<>Gastroenterology <strong>and More</strong></>} />
             <p className="mt-6 text-base leading-relaxed text-text/75 md:text-lg">
@@ -328,7 +328,7 @@ export default function About() {
              375px / 768px: stacked · 1024px+: side by side. */}
       <section className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute top-1/4 -left-48 -z-10 h-96 w-96 rounded-full bg-support blur-3xl" />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-5 md:py-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:grid-cols-2 lg:gap-14 lg:px-6">
           <Reveal className="min-w-0">
             <SectionHeading
               eyebrow="Who We Are"
@@ -353,12 +353,12 @@ export default function About() {
                 as="li"
                 key={f.label}
                 delay={staggerDelay(i)}
-                className="group flex items-start gap-4 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg"
+                className="group flex items-start gap-4 rounded-3xl bg-white p-5 shadow-soft ring-1 sm:p-6 ring-primary/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg"
               >
                 <IconTile path={f.icon} />
                 <div className="min-w-0">
                   <h3 className="font-display text-lg font-semibold text-primary">{f.label}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-text/75 md:text-base">{f.text}</p>
+                  <p className="mt-1.5 text-base leading-relaxed text-text/75">{f.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -368,11 +368,11 @@ export default function About() {
 
       {/* 7 ── Credibility & Recognition + Our Values: 2-column grid, equal height (grid stretch + h-full).
              375px / 768px: stacked · 1024px+: side by side. id="credibility" is the "Learn More" target. */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           <Reveal
             id="credibility"
-            className="relative isolate flex h-full min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-dark p-8 text-white shadow-soft-lg md:p-10"
+            className="relative isolate flex h-full min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-dark p-6 sm:p-8 text-white shadow-soft-lg md:p-10"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-light/70 to-transparent" />
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-20 -z-10 h-56 w-56 rounded-full bg-secondary/40 blur-3xl" />
@@ -385,7 +385,7 @@ export default function About() {
             </p>
             {/* Headline badges: white tiles, navy text (15:1). 1 column at 375px (2 columns would leave
                 ~43px for "ACTD"), 2 columns from 640px up (≥188px each). */}
-            <ul aria-label="Accreditations" className="mt-8 grid gap-4 sm:grid-cols-2">
+            <ul aria-label="Accreditations" className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
               {headlineBadges.map((b) => (
                 <li key={b.short} className="flex min-w-0 items-center gap-3 rounded-2xl bg-white px-4 py-4 shadow-soft">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-gold-light">
@@ -413,7 +413,7 @@ export default function About() {
             )}
           </Reveal>
 
-          <Reveal delay={120} className="flex h-full min-w-0 flex-col rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
+          <Reveal delay={120} className="flex h-full min-w-0 flex-col rounded-3xl bg-white p-6 sm:p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
             <IconTile path={icons.shieldCheck} />
             <h2 className="mt-6 font-display text-2xl font-medium text-text md:text-3xl">Our Values</h2>
             <p className="mt-3 text-base leading-relaxed text-text/75">
@@ -435,11 +435,11 @@ export default function About() {
 
       {/* 7b ── Who Can Apply: one white card; the three degree categories as small cards inside it,
              closing note below. 375px: categories stacked · 768px+: three side by side. */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
-        <Reveal className="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
+        <Reveal className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
           <SectionHeading eyebrow="Eligibility" title={<>Who Can <strong>Apply</strong></>} />
 
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-6 grid gap-3 sm:mt-8 sm:gap-4 md:grid-cols-3">
             {eligibilityGroups.map((g) => (
               <li key={g.label} className="min-w-0 rounded-2xl bg-support/60 p-5 ring-1 ring-primary/10">
                 <h3 className="text-xs font-semibold tracking-[0.18em] text-primary-dark uppercase">{g.label}</h3>
@@ -472,7 +472,7 @@ export default function About() {
              <li> exactly as on Home (absolute within the step only, never across the section).
              375px / 768px: vertical stepper, nodes on the left, connector runs down between them
              · 1024px+: 4 steps in a row, connector runs right from each node to the next. */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-support px-5 py-12 shadow-soft ring-1 ring-primary/10 sm:px-8 md:px-12 md:py-14">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-0.5 rounded-full bg-linear-to-r from-transparent via-gold-light to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-80 w-80 rounded-full bg-primary-light/15 blur-3xl" />
@@ -542,7 +542,7 @@ export default function About() {
              375px: 1 per row · 640px: 2 · 1024px+: 3. */}
       <section className="relative isolate overflow-hidden bg-linear-to-b from-transparent via-support/60 to-transparent">
         <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-40 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
           <Reveal>
             <SectionHeading
               align="center"
@@ -555,9 +555,9 @@ export default function About() {
             />
           </Reveal>
 
-          <div className="mt-10 md:mt-12">
+          <div className="mt-8 sm:mt-10 md:mt-12">
             {status === 'ready' ? (
-              <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6 lg:grid-cols-3">
                 {courses.map((c, i) => (
                   <Reveal
                     as="li"
@@ -565,9 +565,9 @@ export default function About() {
                     delay={staggerDelay(i)}
                     className="group flex rounded-3xl bg-white shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg"
                   >
-                    <Link to={c.url} className={`flex w-full flex-col rounded-3xl p-8 ${focusRing}`}>
+                    <Link to={c.url} className={`flex w-full flex-col rounded-3xl p-6 sm:p-8 ${focusRing}`}>
                       <IconTile path={courseIcons[i % courseIcons.length]} />
-                      <h3 className="mt-6 font-display text-xl font-medium text-primary">{c.name}</h3>
+                      <h3 className="mt-5 font-display text-lg leading-snug font-medium text-primary sm:mt-6 sm:text-xl">{c.name}</h3>
                       {c.description && (
                         <p className="mt-2 line-clamp-3 text-base leading-relaxed text-text/75">{c.description}</p>
                       )}
@@ -596,8 +596,8 @@ export default function About() {
 
       {/* 10 ── Why MGA: one rounded panel, heading on the left, the four benefits on the right.
              375px / 768px: stacked · 1024px+: side by side. */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-br from-support to-support/40 p-8 shadow-soft ring-1 ring-primary/10 md:p-12">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-br from-support to-support/40 p-6 sm:p-8 shadow-soft ring-1 ring-primary/10 md:p-12">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-0.5 rounded-full bg-linear-to-r from-transparent via-gold-light to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-80 w-80 rounded-full bg-primary-light/15 blur-3xl" />
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
@@ -634,7 +634,7 @@ export default function About() {
       {/* 11 ── Our Faculty: short text block linking to the Doctors page.
              pb only: it shares a divider line with the Why MGA section directly above.
              375px: stacked · 768px+: text left, link right. */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-5 md:pb-20 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-5 sm:pb-16 md:pb-20 lg:px-6">
         <Reveal className="flex flex-col gap-6 border-t border-primary/10 pt-10 md:flex-row md:items-end md:justify-between md:pt-12">
           <SectionHeading
             eyebrow="Our Faculty"
@@ -658,8 +658,8 @@ export default function About() {
              375px: everything stacked · 768px: heading full width, Mission | Vision, button full width
              · 1024px+: heading | Mission | Vision | button in one row (button column sized to content).
              Amber only on navy (gold-light on secondary 7.11:1); body text white/85 on navy ≈ 12:1. */}
-      <section className="px-4 py-16 sm:px-5 md:py-20 lg:px-6">
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-secondary px-6 py-10 text-white shadow-soft-lg sm:px-10 md:py-12">
+      <section className="px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
+        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-secondary px-5 py-10 text-white shadow-soft-lg sm:px-10 md:py-12">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-light/70 to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-24 -z-10 h-96 w-96 rounded-full bg-primary/40 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 -z-10 h-96 w-96 rounded-full bg-primary-dark/40 blur-3xl" />
@@ -682,7 +682,7 @@ export default function About() {
                 </span>
                 <div className="min-w-0">
                   <h3 className="font-display text-lg font-medium text-white">{block.label}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/85">{block.text}</p>
+                  <p className="mt-1.5 text-base leading-relaxed text-white/85 lg:text-sm">{block.text}</p>
                 </div>
               </div>
             ))}
@@ -690,7 +690,7 @@ export default function About() {
             <div className="md:col-span-2 lg:col-span-1">
               <Link
                 to="/courses"
-                className={`group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-7 font-semibold whitespace-nowrap text-primary-dark shadow-lg shadow-text/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-support hover:shadow-xl hover:shadow-text/20 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${onDarkFocusRing}`}
+                className={`group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-7 font-semibold whitespace-nowrap text-primary-dark sm:w-auto shadow-lg shadow-text/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-support hover:shadow-xl hover:shadow-text/20 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${onDarkFocusRing}`}
               >
                 Enroll Today {arrow}
               </Link>
