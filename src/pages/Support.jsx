@@ -23,7 +23,7 @@ const WHATSAPP_HREF = `https://wa.me/${COUNSELLOR_WHATSAPP}`
 const DELETE_REQUEST_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Account Deletion Request')}`
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
-const primaryButton = `inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`
+const primaryButton = `inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing} active:scale-[0.98]`
 
 const icons = {
   mail: 'M4 6h16v12H4z M4 7l8 6 8-6',
@@ -144,10 +144,10 @@ export default function Support() {
       {/* 1 ── Header band (same pattern as the Privacy Policy page) */}
       <section className="relative isolate overflow-hidden bg-linear-to-b from-support to-transparent">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-5 md:pt-16 md:pb-14 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 pt-8 pb-8 sm:px-5 sm:pt-12 sm:pb-10 md:pt-16 md:pb-14 lg:px-6">
           <Breadcrumb items={[{ label: 'Support' }]} />
-          <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Support</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight font-medium text-primary md:text-5xl">
+          <p className="mt-5 text-xs font-semibold tracking-[0.2em] text-secondary uppercase sm:mt-6">Support</p>
+          <h1 className="mt-3 font-display text-3xl leading-tight font-medium text-primary sm:text-4xl md:text-5xl">
             Medical Global Academy Support
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-text/70 md:text-lg">
@@ -157,9 +157,9 @@ export default function Support() {
       </section>
 
       {/* 2 ── About + Contact information. 375/768px: stacked · 1024px+: 7/5 columns. */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-5 md:pb-20 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-5 sm:pb-16 md:pb-20 lg:px-6">
         <div className="grid items-start gap-8 lg:grid-cols-[7fr_5fr] lg:gap-12">
-          <Reveal className="min-w-0 rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
+          <Reveal className="min-w-0 rounded-3xl bg-white p-6 sm:p-8 shadow-soft ring-1 ring-primary/10 md:p-10">
             <h2 className="font-display text-2xl font-medium text-primary md:text-3xl">About</h2>
             <p className="mt-4 text-base leading-relaxed text-text/80 md:text-lg">
               Medical Global Academy is an online learning platform for doctors and healthcare professionals. Through
@@ -178,7 +178,7 @@ export default function Support() {
             as="aside"
             id="contact"
             delay={120}
-            className="relative isolate min-w-0 scroll-mt-28 overflow-hidden rounded-3xl bg-secondary p-8 text-white shadow-soft-lg md:p-10"
+            className="relative isolate min-w-0 scroll-mt-28 overflow-hidden rounded-3xl bg-secondary p-6 sm:p-8 text-white shadow-soft-lg md:p-10"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-light/70 to-transparent" />
             <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 -z-10 h-64 w-64 rounded-full bg-primary/40 blur-3xl" />
@@ -229,17 +229,17 @@ export default function Support() {
 
       {/* 3 ── How we can help: 9 topics. 375px: 1 col · 640px: 2 · 1024px+: 3. */}
       <section className="relative isolate overflow-hidden bg-linear-to-b from-transparent via-support/60 to-transparent">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
           <Reveal>
             <SectionHeading align="center" eyebrow="Help Topics" title={<>How We Can <strong>Help</strong></>} />
           </Reveal>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-12 md:gap-6 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 md:mt-12 md:gap-6 lg:grid-cols-3">
             {helpTopics.map((t, i) => (
               <Reveal
                 as="li"
                 key={t.title}
                 delay={staggerDelay(i)}
-                className="group flex items-start gap-4 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg"
+                className="group flex items-start gap-4 rounded-3xl bg-white p-5 shadow-soft sm:p-6 ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg"
               >
                 <IconTile path={t.icon} />
                 <div className="min-w-0">
@@ -254,7 +254,7 @@ export default function Support() {
 
       {/* 4 ── FAQs: same accordion as the Home page (FaqItem). Only answered questions are shown. */}
       {answeredFaqs.length > 0 && (
-        <section className="mx-auto max-w-4xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
           <Reveal>
             <SectionHeading align="center" eyebrow="FAQ" title={<>Frequently Asked <strong>Questions (FAQs)</strong></>} />
           </Reveal>
@@ -275,7 +275,7 @@ export default function Support() {
       )}
 
       {/* 5 ── Delete account request. Steps full width; deleted / retained data side by side from 768px. */}
-      <section id="delete-account" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+      <section id="delete-account" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
         <Reveal className="rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-primary/10 sm:p-8 md:p-12">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="max-w-2xl">
@@ -288,7 +288,7 @@ export default function Support() {
                 team.
               </p>
             </div>
-            <a href={DELETE_REQUEST_HREF} className={`shrink-0 self-start ${primaryButton}`}>
+            <a href={DELETE_REQUEST_HREF} className={`w-full shrink-0 self-start sm:w-auto ${primaryButton}`}>
               Request Account Deletion
             </a>
           </div>
@@ -306,7 +306,7 @@ export default function Support() {
           </ol>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl bg-support p-6">
+            <div className="rounded-2xl bg-support p-5 sm:p-6">
               <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-primary">
                 <Icon path={icons.trash} className="h-5 w-5" /> Data that will be deleted
               </h3>
@@ -321,7 +321,7 @@ export default function Support() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl bg-support p-6">
+            <div className="rounded-2xl bg-support p-5 sm:p-6">
               <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-secondary">
                 <Icon path={icons.archive} className="h-5 w-5" /> Data that may be retained
               </h3>
@@ -343,21 +343,21 @@ export default function Support() {
       </section>
 
       {/* 6 ── Useful links + App information. 375px: stacked · 768px+: side by side. */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-5 md:pb-20 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-5 sm:pb-16 md:pb-20 lg:px-6">
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-          <Reveal className="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10">
+          <Reveal className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft ring-1 ring-primary/10">
             <h2 className="flex items-center gap-3 font-display text-xl font-medium text-primary">
               <Icon path={icons.link} className="h-5 w-5" /> Useful Links
             </h2>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-4 grid gap-1 sm:mt-5 sm:gap-2">
               {usefulLinks.map((l) => (
                 <li key={l.label}>
                   {l.to ? (
-                    <Link to={l.to} className={`inline-flex items-center gap-2 rounded font-semibold text-primary hover:text-primary-dark hover:underline ${focusRing}`}>
+                    <Link to={l.to} className={`inline-flex min-h-10 items-center gap-2 rounded font-semibold text-primary hover:text-primary-dark hover:underline ${focusRing}`}>
                       {l.label} <span aria-hidden="true">→</span>
                     </Link>
                   ) : l.href ? (
-                    <a href={l.href} className={`inline-flex items-center gap-2 rounded font-semibold text-primary hover:text-primary-dark hover:underline ${focusRing}`}>
+                    <a href={l.href} className={`inline-flex min-h-10 items-center gap-2 rounded font-semibold text-primary hover:text-primary-dark hover:underline ${focusRing}`}>
                       {l.label} <span aria-hidden="true">→</span>
                     </a>
                   ) : (
@@ -371,7 +371,7 @@ export default function Support() {
             </ul>
           </Reveal>
 
-          <Reveal delay={120} className="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-primary/10">
+          <Reveal delay={120} className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft ring-1 ring-primary/10">
             <h2 className="flex items-center gap-3 font-display text-xl font-medium text-primary">
               <Icon path={icons.phoneApp} className="h-5 w-5" /> App Information
             </h2>

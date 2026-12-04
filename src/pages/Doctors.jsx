@@ -114,13 +114,13 @@ export default function Doctors() {
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-80 w-80 rounded-full bg-primary-light/15 blur-3xl lg:hidden" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-support/80 blur-3xl lg:hidden" />
 
-        <div className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-5 md:pt-10 md:pb-20 lg:max-w-none lg:p-0">
-          <Breadcrumb items={[{ label: 'Doctors' }]} className="mb-8 lg:hidden" />
+        <div className="mx-auto max-w-3xl px-4 pt-6 pb-12 sm:px-5 sm:pt-8 sm:pb-16 md:pt-10 md:pb-20 lg:max-w-none lg:p-0">
+          <Breadcrumb items={[{ label: 'Doctors' }]} className="mb-6 sm:mb-8 lg:hidden" />
           <Eyebrow className="lg:hidden">Our Faculty</Eyebrow>
-          <h1 className="mt-5 font-display text-4xl leading-[1.08] font-normal tracking-tight text-text sm:text-5xl md:text-6xl lg:sr-only">
+          <h1 className="mt-5 font-display text-[2rem] leading-[1.1] font-normal tracking-tight text-text sm:text-5xl sm:leading-[1.08] md:text-6xl lg:sr-only">
             Learn from Experts. <strong className="font-semibold text-primary">Grow with Confidence.</strong>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-text/70 sm:text-lg lg:sr-only">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text/70 sm:mt-6 sm:text-lg lg:sr-only">
             Good teaching turns knowledge into judgement. Our faculty bring clinical experience into every session,
             helping you understand not just what to do in gastroenterology, but why.
           </p>
@@ -176,7 +176,7 @@ export default function Doctors() {
         <div aria-hidden="true" className="pointer-events-none absolute top-24 -right-32 -z-10 h-96 w-96 rounded-full bg-support/70 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute bottom-0 -left-32 -z-10 h-96 w-96 rounded-full bg-primary-light/10 blur-3xl" />
 
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
           <Reveal>
             <SectionHeading
               align="center"
@@ -190,7 +190,7 @@ export default function Doctors() {
             />
           </Reveal>
 
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-12 md:gap-8 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 md:mt-12 md:gap-8 lg:grid-cols-4">
             {doctors.map((d, i) => (
               <Reveal as="li" key={d.id} delay={staggerDelay(i)} className="h-full">
                 <Link
@@ -218,8 +218,8 @@ export default function Doctors() {
              Contrast on the wash (measured, worst point = mint corner under the glow): navy 11.3:1,
              teal 4.7:1, text/75 5.5:1; the gradient headline runs teal → navy, so it never drops below
              the teal end. Icons (teal on primary/10) 4.1–5.0:1, above the 3:1 needed for graphics. */}
-      <section className="px-4 py-16 sm:px-5 md:py-20 lg:px-6">
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-linear-to-br from-support via-white to-primary-light/15 px-5 py-12 shadow-soft ring-1 ring-primary/10 sm:px-10 md:px-12 md:py-14">
+      <section className="px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
+        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-linear-to-br from-support via-white to-primary-light/15 px-4 py-10 shadow-soft ring-1 ring-primary/10 sm:px-10 sm:py-12 md:px-12 md:py-14">
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-support blur-3xl" />
 
@@ -227,26 +227,26 @@ export default function Doctors() {
             {/* Left column */}
             <Reveal>
               <Eyebrow>Faculty Support</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl leading-[1.1] font-normal tracking-tight md:text-5xl">
+              <h2 className="mt-4 font-display text-[1.75rem] leading-[1.15] font-normal tracking-tight sm:text-4xl sm:leading-[1.1] md:text-5xl">
                 <span className="text-secondary">How our faculty</span>{' '}
                 <span className="box-decoration-clone bg-linear-to-r from-primary to-secondary bg-clip-text font-semibold text-transparent">
                   support your learning
                 </span>
               </h2>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-text/75 md:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-text/75 sm:mt-6 md:text-lg">
                 From the first session to certification, you learn with people who know the specialty and want you to
                 succeed in it.
               </p>
               <Link
                 to="/courses"
-                className={`mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
+                className={`mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 active:scale-[0.98] sm:mt-8 sm:w-auto font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
               >
                 Start Learning Today <span aria-hidden="true">→</span>
               </Link>
             </Reveal>
 
             {/* Right column: plain feature list, 2×2 from sm up */}
-            <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-10">
+            <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 sm:gap-y-10">
               {supportFeatures.map((f, i) => (
                 <Reveal as="li" key={f.title} delay={staggerDelay(i)} className="flex items-start gap-4">
                   <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -265,8 +265,8 @@ export default function Doctors() {
 
       {/* 4 ── Teaching approach: navy panel (Home's accreditation-panel style), three numbered blocks.
              Amber is only used on navy here (gold-light on secondary 7.11:1). */}
-      <section className="px-4 py-16 sm:px-5 md:py-20 lg:px-6">
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-secondary px-5 py-12 text-white shadow-soft-lg sm:px-10 md:py-16">
+      <section className="px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
+        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-secondary px-4 py-10 text-white shadow-soft-lg sm:px-10 sm:py-12 md:py-16">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-light/70 to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-24 -z-10 h-96 w-96 rounded-full bg-primary/40 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 -z-10 h-96 w-96 rounded-full bg-primary-dark/40 blur-3xl" />
@@ -276,18 +276,18 @@ export default function Doctors() {
               <span aria-hidden="true" className="h-px w-8 bg-gold-light" />
               Our Teaching Approach
             </p>
-            <h2 className="mt-5 font-display text-3xl leading-tight font-medium md:text-4xl">
+            <h2 className="mt-4 font-display text-[1.75rem] leading-tight font-medium sm:mt-5 sm:text-3xl md:text-4xl">
               Clinical depth, taught with care
             </h2>
           </Reveal>
 
-          <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
+          <ol className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
             {teachingApproach.map((t, i) => (
               <Reveal
                 as="li"
                 key={t.title}
                 delay={staggerDelay(i)}
-                className="flex flex-col rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 transition duration-300 ease-out hover:-translate-y-1 hover:bg-white/10 hover:ring-gold-light/40 md:p-7"
+                className="flex flex-col rounded-3xl bg-white/5 p-5 ring-1 sm:p-6 ring-white/10 transition duration-300 ease-out hover:-translate-y-1 hover:bg-white/10 hover:ring-gold-light/40 md:p-7"
               >
                 <span aria-hidden="true" className="font-display text-sm font-semibold tracking-[0.18em] text-gold-light">
                   {String(i + 1).padStart(2, '0')}

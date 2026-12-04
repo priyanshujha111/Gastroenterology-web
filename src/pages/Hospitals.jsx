@@ -17,20 +17,20 @@ function HospitalCard({ hospital, index }) {
   return (
     <li className="h-full">
       <Reveal delay={staggerDelay(index % 8)} className="h-full">
-        <article className="group relative flex h-full flex-col items-center overflow-hidden rounded-3xl bg-white p-5 text-center shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg hover:ring-primary/30 md:p-6">
+        <article className="group relative flex h-full flex-col items-center overflow-hidden rounded-2xl bg-white p-3 text-center shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg hover:ring-primary/30 sm:rounded-3xl sm:p-5 md:p-6">
           {/* Teal → amber top line that appears on hover */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-primary via-primary-light to-gold-light transition-transform duration-500 ease-out group-hover:scale-x-100"
           />
-          <div className="flex h-28 w-full items-center justify-center rounded-2xl bg-linear-to-b from-support/70 to-white p-4 ring-1 ring-primary/5 md:h-32">
+          <div className="flex h-24 w-full items-center justify-center rounded-xl bg-linear-to-b from-support/70 to-white p-3 ring-1 ring-primary/5 sm:h-28 sm:rounded-2xl sm:p-4 md:h-32">
             <HospitalLogo
               hospital={hospital}
               initialsClassName="text-2xl md:text-3xl"
-              fallbackClassName="h-20 w-20 rounded-2xl shadow-soft md:h-24 md:w-24"
+              fallbackClassName="h-16 w-16 rounded-2xl shadow-soft sm:h-20 sm:w-20 md:h-24 md:w-24"
             />
           </div>
-          <h2 className="mt-5 flex min-h-[3rem] items-center font-display text-base leading-snug font-medium text-secondary md:text-lg">
+          <h2 className="mt-3 flex min-h-[3rem] items-center font-display text-[0.9375rem] leading-snug sm:mt-5 sm:text-base font-medium text-secondary md:text-lg">
             {hospital.name}
           </h2>
           {hospital.location && (
@@ -82,12 +82,12 @@ export default function Hospitals() {
       <section className="relative isolate overflow-hidden bg-linear-to-b from-support to-transparent">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute top-24 -left-40 -z-10 h-72 w-72 rounded-full bg-gold-light/10 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-5 md:pt-16 md:pb-14 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 pt-8 pb-8 sm:px-5 sm:pt-12 sm:pb-10 md:pt-16 md:pb-14 lg:px-6">
           <Breadcrumb items={[{ label: 'Hospitals' }]} />
-          <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mt-5 flex flex-col gap-6 sm:mt-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Hospital network</p>
-              <h1 className="mt-3 font-display text-4xl leading-tight font-medium text-primary md:text-5xl">
+              <h1 className="mt-3 font-display text-3xl leading-tight font-medium text-primary sm:text-4xl md:text-5xl">
                 Our hospital network
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-text/70 md:text-lg">
@@ -96,12 +96,12 @@ export default function Hospitals() {
             </div>
 
             {status === 'ready' && (
-              <dl className="flex shrink-0 gap-3">
-                <div className="rounded-2xl bg-white px-6 py-4 shadow-soft ring-1 ring-primary/10">
+              <dl className="flex shrink-0 gap-3 max-sm:w-full">
+                <div className="min-w-0 flex-1 rounded-2xl bg-white px-5 py-4 shadow-soft ring-1 ring-primary/10 sm:flex-none sm:px-6">
                   <dt className="text-xs font-semibold tracking-[0.16em] text-text/60 uppercase">Hospitals</dt>
                   <dd className="mt-1 font-display text-3xl font-semibold text-primary">{hospitals.length}</dd>
                 </div>
-                <div className="rounded-2xl bg-secondary px-6 py-4 shadow-soft">
+                <div className="min-w-0 flex-1 rounded-2xl bg-secondary px-5 py-4 shadow-soft sm:flex-none sm:px-6">
                   <dt className="text-xs font-semibold tracking-[0.16em] text-white/70 uppercase">Across</dt>
                   <dd className="mt-1 font-display text-3xl font-semibold text-gold-light">India</dd>
                 </div>
@@ -112,9 +112,9 @@ export default function Hospitals() {
       </section>
 
       {/* 2 ── Search + grid */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-5 md:pb-20 lg:px-6">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-5 sm:pb-16 md:pb-20 lg:px-6">
         {status === 'ready' && (
-          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
             <label className="relative block w-full sm:max-w-sm">
               <span className="sr-only">Search hospitals</span>
               <svg
@@ -146,7 +146,7 @@ export default function Hospitals() {
         )}
 
         {status === 'loading' && (
-          <ul aria-busy="true" aria-label="Loading hospitals" className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+          <ul aria-busy="true" aria-label="Loading hospitals" className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
             {Array.from({ length: 8 }, (_, i) => (
               <li key={i} className="h-56 animate-pulse rounded-3xl bg-white/70 shadow-soft md:h-64" />
             ))}
@@ -154,7 +154,7 @@ export default function Hospitals() {
         )}
 
         {status === 'error' && (
-          <div className="flex flex-col items-center rounded-3xl bg-white/80 px-8 py-16 text-center shadow-soft">
+          <div className="flex flex-col items-center rounded-3xl bg-white/80 px-6 py-12 text-center sm:px-8 sm:py-16 shadow-soft">
             <p className="font-display text-2xl text-primary">We couldn’t load the hospital list right now</p>
             <p className="mt-2 max-w-md text-base leading-relaxed text-text/70">Please try again in a moment.</p>
             <button
@@ -169,13 +169,13 @@ export default function Hospitals() {
 
         {status === 'ready' &&
           (filtered.length > 0 ? (
-            <ul className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+            <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
               {filtered.map((h, i) => (
                 <HospitalCard key={`${h.name}-${i}`} hospital={h} index={i} />
               ))}
             </ul>
           ) : (
-            <div className="rounded-3xl bg-white/80 px-8 py-14 text-center shadow-soft ring-1 ring-primary/10">
+            <div className="rounded-3xl bg-white/80 px-6 py-12 text-center sm:px-8 sm:py-14 shadow-soft ring-1 ring-primary/10">
               <p className="font-display text-xl text-primary">No hospital matches “{query.trim()}”</p>
               <button
                 type="button"

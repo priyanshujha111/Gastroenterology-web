@@ -7,7 +7,7 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 const QUALIFICATIONS = ['MBBS', 'MD', 'MS', 'DNB', 'BDS', 'Other']
 
 const inputClass =
-  'mt-1 h-11 w-full rounded-xl border border-primary/20 bg-white px-3.5 text-sm text-text placeholder:text-text/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
+  'mt-1.5 h-12 w-full rounded-xl border border-primary/20 bg-white px-3.5 text-base font-normal text-text sm:h-11 sm:text-sm placeholder:text-text/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
 
 /* ============================================================================
  * APPLY FORM
@@ -137,7 +137,7 @@ export function ApplyForm({ course, courseOptions, onSubmitted, submitLabel = 'S
         type="submit"
         disabled={sending}
         aria-busy={sending}
-        className={`mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-6 font-semibold text-white shadow-lg shadow-primary/25 transition duration-300 ease-out hover:-translate-y-0.5 hover:from-[#0FA796] hover:to-[#0B6E75] disabled:cursor-wait disabled:opacity-75 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
+        className={`mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#14B8A6] to-[#0F7F86] px-6 font-semibold text-white shadow-lg shadow-primary/25 transition duration-300 ease-out hover:-translate-y-0.5 hover:from-[#0FA796] hover:to-[#0B6E75] active:scale-[0.98] disabled:cursor-wait disabled:opacity-75 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
       >
         {sending ? (
           <>
@@ -172,8 +172,8 @@ export function ApplyForm({ course, courseOptions, onSubmitted, submitLabel = 'S
 export function Block({ title, children }) {
   return (
     <div>
-      <h2 className="mb-5 flex items-center gap-3 font-display text-2xl font-medium text-primary">
-        <span aria-hidden="true" className="h-6 w-1 rounded-full bg-linear-to-b from-[#14B8A6] to-[#0F7F86]" />
+      <h2 className="mb-4 flex items-center gap-3 font-display text-xl leading-snug font-medium text-primary sm:mb-5 sm:text-2xl">
+        <span aria-hidden="true" className="h-6 w-1 shrink-0 rounded-full bg-linear-to-b from-[#14B8A6] to-[#0F7F86]" />
         {title}
       </h2>
       {children}

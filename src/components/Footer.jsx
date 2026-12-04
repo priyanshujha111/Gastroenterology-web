@@ -68,14 +68,14 @@ const linkGroups = [
 const focusRing =
   'rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A]'
 
-const linkClass = `${focusRing} group inline-flex items-center gap-1.5 text-sm text-white/70 transition-all duration-200 hover:translate-x-0.5 hover:text-[#5EEAD4] motion-reduce:transition-none motion-reduce:hover:translate-x-0`
+const linkClass = `${focusRing} group inline-flex items-center gap-1.5 py-1 text-sm text-white/70 transition-all duration-200 hover:translate-x-0.5 active:text-[#5EEAD4] hover:text-[#5EEAD4] motion-reduce:transition-none motion-reduce:hover:translate-x-0`
 
 // Small teal pill for the external "MGA All Courses" link, quieter than the main page buttons.
 // It has its own focus ring so the footer's `rounded` doesn't override `rounded-full`.
 const ctaPillClass =
-  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#5EEAD4]/40 bg-[#14B8A6]/10 px-3.5 py-1.5 text-sm font-medium text-[#5EEAD4] transition-colors duration-200 hover:border-[#5EEAD4] hover:bg-[#14B8A6]/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A] motion-reduce:transition-none'
+  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#5EEAD4]/40 bg-[#14B8A6]/10 px-4 py-2 text-sm font-medium text-[#5EEAD4] transition-colors duration-200 hover:border-[#5EEAD4] hover:bg-[#14B8A6]/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A] motion-reduce:transition-none'
 
-const headingClass ='mb-6 font-display text-sm font-semibold tracking-wide text-white'
+const headingClass = 'mb-3 font-display text-base sm:mb-5 sm:text-sm font-semibold tracking-wide text-white'
 
 const iconProps = {
   viewBox: '0 0 24 24',
@@ -190,7 +190,7 @@ export default function Footer() {
       <PlusMark className="pointer-events-none absolute right-8 bottom-20 -z-10 hidden h-12 w-12 text-[#5EEAD4]/15 md:block" />
       <PlusMark className="pointer-events-none absolute top-24 right-1/3 -z-10 hidden h-7 w-7 text-[#5EEAD4]/10 lg:block" />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:grid-cols-2 sm:px-7 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-8 lg:px-6 lg:pt-16 lg:pb-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 pt-12 pb-8 sm:grid-cols-2 sm:gap-10 sm:px-7 sm:pt-14 sm:pb-10 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-8 lg:px-6 lg:pt-16 lg:pb-12">
         {/* Left: brand, description, contact, socials */}
         <div className="sm:col-span-2 lg:col-span-1">
           <Link
@@ -202,18 +202,18 @@ export default function Footer() {
             <span className="bg-linear-to-r from-[#5EEAD4] to-[#14B8A6] bg-clip-text text-transparent">Now</span>
           </Link>
 
-          <p className="mt-4 max-w-[320px] text-[13px] leading-relaxed text-white/65">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
             Certificate and fellowship programs that let practising doctors specialise without
             stepping away from clinical work.
           </p>
 
-          <ul className="mt-6 grid gap-3.5 text-[13px] text-white/90">
+          <ul className="mt-6 grid gap-3 text-sm text-white/90">
             <li className="flex items-center gap-3">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#14B8A6]/15 text-[#5EEAD4] ring-1 ring-[#14B8A6]/30">
                 <MailIcon />
               </span>
               {EMAIL ? (
-                <a href={`mailto:${EMAIL}`} className={`${focusRing} break-all transition-colors hover:text-[#5EEAD4]`}>
+                <a href={`mailto:${EMAIL}`} className={`${focusRing} min-w-0 break-all py-1 transition-colors hover:text-[#5EEAD4]`}>
                   {EMAIL}
                 </a>
               ) : (
@@ -225,7 +225,7 @@ export default function Footer() {
                 <PhoneIcon />
               </span>
               {PHONE_DISPLAY ? (
-                <a href={PHONE_HREF} className={`${focusRing} transition-colors hover:text-[#5EEAD4]`}>
+                <a href={PHONE_HREF} className={`${focusRing} py-1 transition-colors hover:text-[#5EEAD4]`}>
                   {PHONE_DISPLAY}
                 </a>
               ) : (
@@ -243,7 +243,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={`GastroenterologyNow on ${s.label}`}
                   style={{ color: s.color }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#5EEAD4] hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#5EEAD4] hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <SocialIcon name={s.icon} />
                 </a>
@@ -259,7 +259,7 @@ export default function Footer() {
               {group.heading}
               <span aria-hidden="true" className="mt-2 block h-0.5 w-8 rounded-full bg-linear-to-r from-[#14B8A6] to-transparent" />
             </h2>
-            <ul className="grid gap-3.5">
+            <ul className="grid gap-1.5 sm:gap-2">
               {group.links.map((l) => (
                 <li key={l.label}>
                   {l.href ? (
@@ -289,7 +289,7 @@ export default function Footer() {
 
       {/* Disclaimer: fine print, separated from the link columns by a hairline */}
       <div className="mx-auto max-w-7xl px-5 pb-8 sm:px-7 lg:px-6">
-        <p className="border-t border-white/10 pt-6 text-xs leading-relaxed text-pretty text-white/55">
+        <p className="border-t border-white/10 pt-6 text-sm leading-relaxed sm:text-xs text-pretty text-white/55">
           Please Note: This is not a 2-year Government PG Diploma program. The course is a professional
           upskilling/certification 1-Year program designed for eligible medical professionals.
         </p>

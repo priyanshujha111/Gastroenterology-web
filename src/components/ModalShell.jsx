@@ -37,6 +37,8 @@ export default function ModalShell({ open, onClose, title, subtitle, children })
     if (openRef.current) onClose?.()
   }
 
+  // Height is capped to the visible viewport (dvh accounts for mobile browser bars) and the
+  // content scrolls inside, so tall forms (e.g. the enquiry form) are never cut off on phones.
   return (
     <dialog
       ref={ref}
@@ -45,28 +47,28 @@ export default function ModalShell({ open, onClose, title, subtitle, children })
       onClick={(e) => {
         if (e.target === ref.current) onClose?.() // click on backdrop
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-bg p-0 text-text shadow-2xl shadow-primary/20 backdrop:bg-text/50 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto overscroll-contain rounded-3xl bg-bg p-0 text-text shadow-2xl shadow-primary/20 backdrop:bg-text/50 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-4rem)] sm:w-[calc(100%-2rem)]"
     >
-      <div className="p-7 sm:p-8">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id={titleId} className="font-display text-2xl font-medium text-primary">
+      <div className="p-5 sm:p-8">
+        <div className="flex items-start justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <h2 id={titleId} className="font-display text-xl leading-snug font-medium text-primary sm:text-2xl">
               {title}
             </h2>
-            {subtitle && <p className="mt-1 text-sm text-text/70">{subtitle}</p>}
+            {subtitle && <p className="mt-1.5 text-sm leading-relaxed text-text/70">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className={`-mt-1 -mr-2 rounded-full p-2 text-text/60 transition hover:bg-support hover:text-primary ${focusRing}`}
+            className={`-mt-1.5 -mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text/60 transition hover:bg-support hover:text-primary active:bg-support sm:-mr-2 ${focusRing}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
         </div>
-        <div className="mt-6">{children}</div>
+        <div className="mt-5 sm:mt-6">{children}</div>
       </div>
     </dialog>
   )
@@ -85,7 +87,7 @@ export function Field({ label, type = 'text', name, autoComplete, required = tru
         type={type}
         autoComplete={autoComplete}
         required={required}
-        className={`mt-1.5 block w-full rounded-xl border border-primary/20 bg-white px-4 py-2.5 text-text placeholder:text-text/40 transition focus:border-primary ${focusRing}`}
+        className={`mt-1.5 block h-12 w-full rounded-xl border border-primary/20 bg-white px-4 text-base text-text placeholder:text-text/40 transition focus:border-primary sm:h-11 sm:text-sm ${focusRing}`}
       />
     </div>
   )

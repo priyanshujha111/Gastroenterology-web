@@ -315,12 +315,12 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-80 w-80 rounded-full bg-primary-light/15 blur-3xl lg:hidden" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-support/80 blur-3xl lg:hidden" />
 
-        <div className="mx-auto max-w-3xl px-4 pt-12 pb-16 sm:px-5 md:pt-16 md:pb-20 lg:max-w-none lg:p-0">
+        <div className="mx-auto max-w-3xl px-4 pt-10 pb-12 sm:px-5 sm:pt-12 sm:pb-16 md:pt-16 md:pb-20 lg:max-w-none lg:p-0">
           <Eyebrow className="lg:hidden">MGA · Gastroenterology</Eyebrow>
-          <h1 className="mt-5 font-display text-4xl leading-[1.08] font-normal tracking-tight text-text sm:text-5xl md:text-6xl lg:sr-only">
+          <h1 className="mt-5 font-display text-[2rem] leading-[1.1] font-normal tracking-tight text-text sm:text-5xl sm:leading-[1.08] md:text-6xl lg:sr-only">
             Step into the World of <strong className="font-semibold text-primary">Gastroenterology</strong>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-text/70 sm:text-lg lg:sr-only">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text/70 sm:mt-6 sm:text-lg lg:sr-only">
             Enhance your knowledge, sharpen your skills, and build confidence with expert-led courses in
             Gastroenterology. Expert faculty, interactive learning and certification provided.
           </p>
@@ -386,8 +386,8 @@ export default function Home() {
               On a teal panel they would be 2.95:1 and fail. Unselected tab subline is
               white/85 on the bg-white/10 tab (8.68:1). Selected tab subline is
               text/70 on white (5.52:1). */}
-      <section className="px-4 pt-16 sm:px-5 md:pt-20 lg:px-6">
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-secondary px-5 py-12 text-white shadow-soft-lg sm:px-10 md:py-16">
+      <section className="px-4 pt-12 sm:px-5 sm:pt-16 md:pt-20 lg:px-6">
+        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-secondary px-4 py-10 text-white shadow-soft-lg sm:px-10 sm:py-12 md:py-16">
           {/* Amber hairline along the top edge + glows. Glows stay dark (primary,
               primary-dark) so the amber text above them keeps ≥5:1; a primary-light
               glow would drop it to ~2.3:1. */}
@@ -402,7 +402,7 @@ export default function Home() {
                 <span aria-hidden="true" className="h-px w-8 bg-gold-light" />
                 Accreditation
               </p>
-              <h2 className="font-display text-3xl leading-tight font-medium md:text-4xl">
+              <h2 className="font-display text-[1.75rem] leading-tight font-medium sm:text-3xl md:text-4xl">
                 Accredited, independently recognised training
               </h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-white/75 md:text-lg">
@@ -413,7 +413,7 @@ export default function Home() {
                 role="tablist"
                 aria-label="Accreditations"
                 aria-orientation="vertical"
-                className="mt-8 flex flex-col gap-4"
+                className="mt-6 flex flex-col gap-3 sm:mt-8 sm:gap-4"
                 onKeyDown={onCredentialKeyDown}
               >
                 {credentials.map(({ detail, seal }, i) => {
@@ -437,7 +437,7 @@ export default function Home() {
                       aria-controls="accreditation-panel"
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setActiveIndex(i)}
-                      className={`flex w-full items-center gap-4 rounded-2xl p-4 pr-5 text-left ring-1 transition duration-300 ease-out motion-reduce:transition-none ${onDarkFocusRing} ${
+                      className={`flex min-h-16 w-full items-center gap-3 rounded-2xl p-3 pr-4 text-left ring-1 sm:gap-4 sm:p-4 sm:pr-5 transition duration-300 ease-out motion-reduce:transition-none ${onDarkFocusRing} ${
                         selected
                           ? 'bg-white text-primary shadow-soft-lg ring-gold-light/60'
                           : 'bg-white/10 text-white ring-white/10 hover:bg-white/15 hover:ring-gold-light/40'
@@ -449,12 +449,12 @@ export default function Home() {
                             src={seal.src}
                             alt={seal.alt}
                             onFail={markFailed}
-                            className="h-14 w-14 rounded-lg object-contain"
+                            className="h-11 w-11 rounded-lg object-contain sm:h-14 sm:w-14"
                           />
                         </span>
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block font-display text-lg leading-snug font-medium">{detail.name}</span>
+                        <span className="block font-display text-base leading-snug font-medium sm:text-lg">{detail.name}</span>
                         {firstFact && (
                           <span className={`mt-0.5 block text-sm ${selected ? 'text-text/70' : 'text-white/85'}`}>
                             {firstFact.label} {firstFact.value}
@@ -485,7 +485,7 @@ export default function Home() {
                         aria-label={`Verify ${detail.name} (opens in a new tab)`}
                         onClick={(e) => e.stopPropagation()}
                         onKeyDown={(e) => e.stopPropagation()}
-                        className={`absolute top-1/2 right-16 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full transition-colors duration-200 ${
+                        className={`absolute top-1/2 right-14 inline-flex h-7 w-7 sm:right-16 -translate-y-1/2 items-center justify-center rounded-full transition-colors duration-200 ${
                           selected
                             ? `text-primary/50 hover:bg-primary/10 hover:text-primary ${focusRing}`
                             : `text-white/50 hover:bg-white/10 hover:text-gold-light ${onDarkFocusRing}`
@@ -542,11 +542,11 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div aria-live="polite" className="mt-8">
+                <div aria-live="polite" className="mt-6 sm:mt-8">
                   <p className="max-w-xl text-base leading-relaxed text-white/80 md:text-lg">{activeCredential.detail.body}</p>
                   <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
                     {activeCredential.detail.facts.length > 0 && (
-                      <dl className="flex flex-wrap gap-x-10 gap-y-4">
+                      <dl className="flex flex-wrap gap-x-8 gap-y-4 sm:gap-x-10">
                         {activeCredential.detail.facts.map((f) => (
                           <div key={f.label}>
                             <dt className="text-sm text-gold-light">{f.label}</dt>
@@ -555,12 +555,12 @@ export default function Home() {
                         ))}
                       </dl>
                     )}
-                    <div className="flex flex-col items-start gap-3">
+                    <div className="flex w-full flex-col items-start gap-3 sm:w-auto">
                       {activeCertificate && (
                         <button
                           type="button"
                           onClick={() => setLightboxImage(activeCertificate)}
-                          className={`inline-flex h-12 items-center gap-2 rounded-xl bg-white px-5 font-semibold text-primary shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg ${onDarkFocusRing}`}
+                          className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 font-semibold text-primary shadow-soft active:scale-[0.98] sm:w-auto transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg ${onDarkFocusRing}`}
                         >
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="6" />
@@ -576,7 +576,7 @@ export default function Home() {
                           href={ACCREDITATION_VERIFY_URLS[activeCredential.detail.verifyKey]}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1 rounded px-1 text-sm font-medium text-white/80 underline-offset-4 transition-colors hover:text-gold-light hover:underline ${onDarkFocusRing}`}
+                          className={`inline-flex min-h-11 items-center gap-1 rounded px-1 text-sm font-medium text-white/80 underline-offset-4 sm:min-h-0 transition-colors hover:text-gold-light hover:underline ${onDarkFocusRing}`}
                         >
                           Verify<span aria-hidden="true"> ↗</span>
                           <span className="sr-only"> {activeCredential.detail.name} (opens in a new tab)</span>
@@ -596,8 +596,8 @@ export default function Home() {
 
       {/* 4 ── Doctors preview: flat cream, cards in thin outline frames (double bezel) */}
       <section className="relative">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
-          <Reveal className="flex flex-col gap-6 border-b border-secondary/25 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
+          <Reveal className="flex flex-col gap-4 border-b border-secondary/25 pb-6 sm:gap-6 sm:pb-8 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="Faculty"
               title={
@@ -611,7 +611,7 @@ export default function Home() {
               View all faculty <span aria-hidden="true">→</span>
             </Link>
           </Reveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-12 md:gap-6 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 md:mt-12 lg:grid-cols-4">
             {doctors.slice(0, 4).map((d, i) => (
               <Reveal key={d.id} delay={staggerDelay(i)} className="h-full">
                 <div className="h-full rounded-[1.75rem] p-1.5 ring-1 ring-primary/10 transition duration-300 ease-out hover:ring-secondary/40">
@@ -631,8 +631,8 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-linear-to-b from-support to-support/40">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-96 w-96 rounded-full bg-primary-light/15 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute bottom-0 -left-48 -z-10 h-96 w-96 rounded-full bg-white/60 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
-          <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
+          <Reveal className="flex flex-col gap-4 sm:gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="Programmes"
               title={
@@ -647,9 +647,9 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <div className="mt-10 md:mt-12">
+          <div className="mt-8 sm:mt-10 md:mt-12">
             {status === 'ready' ? (
-              <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:[&>*:nth-child(even)]:mt-12">
+              <div className="grid gap-5 sm:gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-4 xl:[&>*:nth-child(even)]:mt-12">
                 {featured.map((c, i) => (
                   <Reveal key={c.id} delay={staggerDelay(i)} className="h-full">
                     <CourseCard course={c} />
@@ -668,7 +668,7 @@ export default function Home() {
       {/* 7 ── Career pathway: flat cream, outline step cards, numbered nodes that warm
               from teal through navy to amber towards certification (all node pairings pass AA). */}
       <section className="relative">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-20 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:py-20 lg:px-6">
           <Reveal>
             <SectionHeading
               align="center"
@@ -682,11 +682,11 @@ export default function Home() {
             />
           </Reveal>
 
-          <ol className="mt-10 grid gap-0 md:mt-14 lg:grid-cols-4 lg:gap-8">
+          <ol className="mt-8 grid gap-0 sm:mt-10 md:mt-14 lg:grid-cols-4 lg:gap-8">
             {pathwaySteps.map((step, i) => {
               const isLast = i === pathwaySteps.length - 1
               return (
-                <Reveal as="li" key={step.title} delay={staggerDelay(i)} className="relative pb-10 pl-16 last:pb-0 lg:pt-20 lg:pb-0 lg:pl-0">
+                <Reveal as="li" key={step.title} delay={staggerDelay(i)} className="relative pb-8 pl-14 last:pb-0 sm:pb-10 sm:pl-16 lg:pt-20 lg:pb-0 lg:pl-0">
                   {/* Connector to the next step */}
                   {!isLast && (
                     <span
@@ -708,7 +708,7 @@ export default function Home() {
                   </span>
 
                   <div
-                    className={`h-full rounded-2xl p-6 ring-1 transition duration-300 ease-out hover:-translate-y-1 hover:bg-white hover:shadow-soft-lg ${
+                    className={`h-full rounded-2xl p-5 ring-1 transition sm:p-6 duration-300 ease-out hover:-translate-y-1 hover:bg-white hover:shadow-soft-lg ${
                       isLast ? 'ring-secondary/40' : 'ring-primary/15'
                     }`}
                   >
@@ -747,11 +747,11 @@ export default function Home() {
              a hairline-divided four-cell grid (spec-sheet style). The certification cell
              (accent: true) is the navy + amber accent.
              id="why-mga" is the target of the hero's "Watch Overview" button. */}
-      <section id="why-mga" className="scroll-mt-24 px-4 pb-16 sm:px-5 md:pb-20 lg:px-6">
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-white px-5 py-10 shadow-soft ring-1 ring-primary/10 sm:px-8 md:px-12 md:py-14">
+      <section id="why-mga" className="scroll-mt-24 px-4 pb-12 sm:px-5 sm:pb-16 md:pb-20 lg:px-6">
+        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-white px-4 py-8 shadow-soft ring-1 ring-primary/10 sm:px-8 sm:py-10 md:px-12 md:py-14">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-0.5 rounded-full bg-linear-to-r from-transparent via-gold-light to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 -z-10 h-80 w-80 rounded-full bg-support/70 blur-3xl" />
-          <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <Reveal className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               eyebrow="Why MGA"
               title={
@@ -762,7 +762,7 @@ export default function Home() {
               intro="A programme shaped around how gastroenterology is really practised."
             />
             <div className="flex shrink-0 flex-col gap-5 lg:items-end">
-              <ul aria-label="Accreditations" className="flex flex-wrap gap-3">
+              <ul aria-label="Accreditations" className="flex flex-wrap gap-2 sm:gap-3">
                 {['CPD Accredited', 'ACTD Accredited'].map((label) => (
                   <li key={label} className="inline-flex">
                     <a
@@ -780,7 +780,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   to="/courses"
                   className={`inline-flex h-12 items-center justify-center rounded-xl bg-primary px-7 font-semibold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-soft-lg ${focusRing}`}
@@ -802,13 +802,13 @@ export default function Home() {
               4 cells: 1 col (mobile) → 2×2 (sm) → 1×4 (lg), so no row is ever half-filled.
               Accent cell contrast: white/85 body on navy 8.68:1+, amber icon on the glass
               tile 5.23:1 (3.81:1 at the teal glow's peak; icons need 3:1). */}
-          <div className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-primary/10 ring-1 ring-primary/10 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+          <div className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-primary/10 ring-1 ring-primary/10 sm:mt-10 sm:grid-cols-2 sm:rounded-3xl md:mt-12 lg:grid-cols-4">
             {whyFeatures.map((f, i) => {
               const dark = Boolean(f.accent)
               return (
                 <Reveal key={f.title} delay={staggerDelay(i)} className="h-full">
                   <article
-                    className={`group relative isolate flex h-full flex-col overflow-hidden p-6 transition duration-300 ease-out md:p-7 ${
+                    className={`group relative isolate flex h-full flex-col overflow-hidden p-5 transition duration-300 ease-out sm:p-6 md:p-7 ${
                       dark ? 'bg-secondary text-white' : 'bg-white hover:bg-support/40'
                     }`}
                   >
@@ -818,7 +818,7 @@ export default function Home() {
                     <IconTile dark={dark}>
                       <path d={f.icon} />
                     </IconTile>
-                    <h3 className={`mt-6 font-display text-xl leading-snug font-medium ${dark ? 'text-white' : 'text-primary'}`}>
+                    <h3 className={`mt-5 font-display text-lg leading-snug font-medium sm:mt-6 sm:text-xl ${dark ? 'text-white' : 'text-primary'}`}>
                       {f.title}
                     </h3>
                     <p className={`mt-3 text-base leading-relaxed ${dark ? 'text-white/85' : 'text-text/75'}`}>{f.text}</p>
@@ -843,7 +843,7 @@ export default function Home() {
         <section className="relative isolate overflow-hidden bg-linear-to-t from-support to-support/40">
           <style>{quotesMarqueeCss}</style>
           <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 -z-10 h-80 w-80 rounded-full bg-secondary/10 blur-3xl" />
-          <div className="py-16 md:py-20">
+          <div className="py-12 sm:py-16 md:py-20">
             {!TESTIMONIALS_CONFIRMED && (
               <p className="mb-8 px-4 text-center font-mono text-xs text-primary">
                 DEV ONLY: sample quotes. This section is hidden in production until real, confirmed quotes replace them.
@@ -864,7 +864,7 @@ export default function Home() {
               </Reveal>
             </div>
 
-            <div className="mt-10 flex flex-col gap-6 md:mt-12">
+            <div className="mt-8 flex flex-col gap-4 sm:mt-10 sm:gap-6 md:mt-12">
               {['left', 'right'].map((dir) => (
                 <div
                   key={dir}
@@ -876,7 +876,7 @@ export default function Home() {
                         {(dir === 'left' ? doctorQuotes : [...doctorQuotes].reverse()).map((q) => (
                           <figure
                             key={q.name}
-                            className="group relative mx-3 flex w-[300px] shrink-0 flex-col overflow-hidden rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg sm:w-[380px] sm:p-8"
+                            className="group relative mx-2 flex w-[280px] shrink-0 flex-col overflow-hidden rounded-3xl bg-white p-5 sm:mx-3 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-soft-lg sm:w-[380px] sm:p-8"
                           >
                             <span
                               aria-hidden="true"

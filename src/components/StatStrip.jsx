@@ -29,17 +29,17 @@ export default function StatStrip({ className = '' }) {
   return (
     <section aria-label="At a glance" className={`relative z-10 px-4 sm:px-5 lg:px-6 ${className}`}>
       <div className="mx-auto max-w-7xl">
-        <dl ref={ref} className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+        <dl ref={ref} className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:grid-cols-4">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={staggerDelay(i)} className="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-primary/10 md:p-8">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
+            <Reveal key={s.label} delay={staggerDelay(i)} className="min-w-0 rounded-3xl bg-white p-4 shadow-soft ring-1 ring-primary/10 sm:p-6 md:p-8">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/10 text-secondary sm:h-12 sm:w-12 sm:rounded-2xl">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={s.icon} />
                 </svg>
               </span>
-              <div className="mt-6 flex flex-col-reverse">
+              <div className="mt-4 flex flex-col-reverse sm:mt-6">
                 <dt className="mt-1 text-sm leading-snug text-text/60">{s.label}</dt>
-                <dd className="font-display text-3xl font-semibold tracking-tight text-primary tabular-nums md:text-5xl">
+                <dd className="font-display text-2xl font-semibold tracking-tight text-primary tabular-nums sm:text-3xl md:text-4xl xl:text-5xl">
                   <CountUpValue value={s.value} suffix={s.suffix} run={visible} />
                 </dd>
               </div>
