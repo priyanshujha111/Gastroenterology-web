@@ -6,6 +6,16 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Old course filter URLs -> new pages, as permanent (301) redirects.
+  # Must stay above the index.html rules below. Other query params (e.g. utm_source) are kept.
+  RewriteCond %{QUERY_STRING} ^((?:.*&)?)type=certificate(?:&(.*))?$ [NC]
+  RewriteRule ^courses/?$ /courses/certificates?%1%2 [R=301,NE,L]
+  RewriteCond %{QUERY_STRING} ^((?:.*&)?)type=fellowship(?:&(.*))?$ [NC]
+  RewriteRule ^courses/?$ /courses/fellowships?%1%2 [R=301,NE,L]
+  RewriteCond %{QUERY_STRING} ^((?:.*&)?)type=pg(?:%20|\+)diploma(?:&(.*))?$ [NC]
+  RewriteRule ^courses/?$ /courses/pg-diplomas?%1%2 [R=301,NE,L]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

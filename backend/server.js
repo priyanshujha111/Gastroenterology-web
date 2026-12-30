@@ -38,6 +38,22 @@ const SITE_BY_HOST = {
   'www.surgerycoursess.com': 'surgery',
 }
 
+// leads.site -> prefix of the promo codes given to campaign leads, e.g. NEURO-XMAS-7F3K2.
+// Any other site (e.g. localhost) gets DEFAULT_SITE_CODE.
+const SITE_CODES = {
+  gastroenterology: 'GASTRO',
+  'gastroenterologynow.online': 'GASTRO',
+  'www.gastroenterologynow.online': 'GASTRO',
+  neurology: 'NEURO',
+  oncology: 'ONCO',
+  cardiology: 'CARD',
+  surgery: 'SURG',
+}
+const DEFAULT_SITE_CODE = 'MGA'
+const PROMO_CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789' // no 0/O or 1/I/L: codes get read out over the phone
+const PROMO_CODE_ATTEMPTS = 5
+const COUNSELLOR_PHONE = '+91 93100 27474'
+
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT) || 3306,
@@ -225,6 +241,65 @@ async function sendAlertEmail(e) {
   if (preview) console.log(`Lead #${e.id} test email preview: ${preview}`)
 }
 
+// Campaign leads only: sends the lead their own promo code.
+// The lead's name is left out on purpose. Anyone can submit any name with someone else's
+// address, so including it would let spammers send their own text from our mailbox.
+async function sendPromoEmail(e) {
+  const mailer = await getMailer()
+  if (!mailer) throw new Error('SMTP is not configured')
+  const info = await mailer.transport.sendMail({
+    from: `"Medical Global Academy" <${mailer.from}>`,
+    to: { name: '', address: e.email },
+    subject: 'Your 20% Discount Code - Medical Global Academy',
+    text: [
+      'Hello Doctor,',
+      '',
+      'Thank you for your enquiry with Medical Global Academy. Here is your 20% discount code:',
+      '',
+      `    ${e.promo_code}`,
+      '',
+      'To get 20% off, simply share this code with your MGA counsellor. They will be in touch',
+      `with you shortly, or you can reach them on ${COUNSELLOR_PHONE}.`,
+      '',
+      'Warm regards,',
+      'Medical Global Academy',
+    ].join('\n'),
+  })
+  const preview = nodemailer.getTestMessageUrl(info)
+  if (preview) console.log(`Lead #${e.id} promo code email preview: ${preview}`)
+}
+
+function generatePromoCode(site) {
+  const random = Array.from({ length: 5 }, () => PROMO_CODE_CHARS[crypto.randomInt(PROMO_CODE_CHARS.length)]).join('')
+  return `${SITE_CODES[site] || DEFAULT_SITE_CODE}-XMAS-${random}`
+}
+
+// Column names come from our own objects below, never from the request.
+async function insertLead(fields) {
+  const columns = Object.keys(fields)
+  const [result] = await pool.execute(
+    `INSERT INTO ${LEADS_TABLE} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`,
+    Object.values(fields),
+  )
+  return { id: result.insertId, ...fields, created_at: new Date() }
+}
+
+// Saves a campaign lead with a promo code no other lead has. The unique key on promo_code
+// covers the case where two requests pick the same code at the same moment.
+async function insertCampaignLead(fields, campaign) {
+  for (let attempt = 1; attempt <= PROMO_CODE_ATTEMPTS; attempt++) {
+    const promo_code = generatePromoCode(fields.site)
+    const [taken] = await pool.execute(`SELECT 1 FROM ${LEADS_TABLE} WHERE promo_code = ? LIMIT 1`, [promo_code])
+    if (taken.length) continue
+    try {
+      return await insertLead({ ...fields, campaign, promo_code })
+    } catch (err) {
+      if (err.code !== 'ER_DUP_ENTRY') throw err
+    }
+  }
+  throw new Error(`no unused promo code found in ${PROMO_CODE_ATTEMPTS} attempts`)
+}
+
 /* ---------------------------------------------------------------------------
  * Routes
  * ------------------------------------------------------------------------- */
@@ -258,6 +333,12 @@ const enquiryValidation = [
   requiredText('country', 'Country', 80),
   requiredText('course_programme', 'Course programme', 200),
   requiredText('highest_qualification', 'Highest qualification', 80),
+  // Optional: only sent by promo forms. Missing, null or blank = ordinary enquiry.
+  body('campaign')
+    .optional({ values: 'null' })
+    .isString().withMessage('Campaign must be text').bail()
+    .trim()
+    .isLength({ max: 64 }).withMessage('Campaign is too long'),
 ]
 
 app.post('/api/enquiry', enquiryLimiter, (req, res, next) => {
@@ -293,13 +374,7 @@ app.post('/api/enquiry', enquiryLimiter, (req, res, next) => {
   }
   let lead
   try {
-    const [result] = await pool.execute(
-      `INSERT INTO ${LEADS_TABLE}
-         (doctor_name, email, mobile_number, country, course_programme, highest_qualification, site, ip_address)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      Object.values(fields),
-    )
-    lead = { id: result.insertId, ...fields, created_at: new Date() }
+    lead = d.campaign ? await insertCampaignLead(fields, d.campaign) : await insertLead(fields)
   } catch (err) {
     console.error('Failed to save lead:', err.message)
     return res.status(500).json({ success: false, error: 'Could not save your enquiry. Please try again shortly.' })
@@ -307,13 +382,21 @@ app.post('/api/enquiry', enquiryLimiter, (req, res, next) => {
   console.log(`Lead #${lead.id} saved.`)
 
   // The lead is safely stored; an email failure must not turn into an error for the visitor.
-  try {
-    await sendAlertEmail(lead)
-  } catch (err) {
-    console.error(`Lead #${lead.id} saved, but the alert email failed:`, err.message)
+  const emails = [
+    sendAlertEmail(lead).catch((err) => {
+      console.error(`Lead #${lead.id} saved, but the alert email failed:`, err.message)
+    }),
+  ]
+  if (lead.promo_code) {
+    emails.push(
+      sendPromoEmail(lead).catch((err) => {
+        console.error(`Lead #${lead.id} saved, but the promo code email to the lead FAILED (code ${lead.promo_code}):`, err.message)
+      }),
+    )
   }
+  await Promise.all(emails)
 
-  res.json({ success: true })
+  res.json(lead.promo_code ? { success: true, promoCode: lead.promo_code } : { success: true })
 })
 
 app.get('/api/enquiries', adminLimiter, requireAdminKey, async (_req, res) => {

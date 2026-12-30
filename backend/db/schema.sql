@@ -16,5 +16,10 @@ CREATE TABLE IF NOT EXISTS leads (
   site                  VARCHAR(50)  NOT NULL DEFAULT 'gastroenterologynow',
   ip_address            VARCHAR(45)  NULL,  -- 45 fits an IPv6 address
   created_at            DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  -- Campaign leads only (NULL for ordinary enquiries). Existing databases get these two columns
+  -- from db/migrations/001_add_promo_code_and_campaign.sql.
+  promo_code            VARCHAR(32)  NULL,
+  campaign              VARCHAR(64)  NULL,
+  UNIQUE KEY leads_promo_code_uq (promo_code),
   INDEX leads_site_created_at_idx (site, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

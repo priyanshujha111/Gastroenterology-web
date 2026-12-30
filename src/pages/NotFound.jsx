@@ -34,5 +34,5 @@ export default function NotFound() {
  * - EBS = Persistent storage.
  * - Security Group = Virtual firewall.
  * - Key Pair = Secure login authentication.
- * - SSH = Secure remote server connection.
+ * - SSH = Secure remote server connection.                                           
  */

@@ -14,6 +14,7 @@ import Terms from './pages/Terms.jsx'
 import RefundPolicy from './pages/RefundPolicy.jsx'
 import Sitemap from './pages/Sitemap.jsx'
 import NotFound from './pages/NotFound.jsx'
+import { COURSE_TYPES } from './data/courseTypes.js'
 
 export default function App() {
   return (
@@ -21,7 +22,14 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="courses" element={<Courses />} />
+        {/* /courses and /courses/{certificates,fellowships,pg-diplomas}. One shared <Courses />, so switching
+            type keeps the page mounted. These fixed paths win over courses/:slug below. */}
+        <Route element={<Courses />}>
+          <Route path="courses" element={null} />
+          {COURSE_TYPES.map(({ slug }) => (
+            <Route key={slug} path={`courses/${slug}`} element={null} />
+          ))}
+        </Route>
         <Route path="courses/:slug" element={<CourseDetail />} />
         <Route path="doctors" element={<Doctors />} />
         <Route path="doctors/:id" element={<DoctorProfile />} />

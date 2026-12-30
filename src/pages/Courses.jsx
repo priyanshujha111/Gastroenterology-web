@@ -1,29 +1,34 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import CourseFeedState from '../components/CourseFeedState.jsx'
 import CTASection from '../components/CTASection.jsx'
 import CourseImage from '../components/CourseImage.jsx'
 import { COUNSELLOR_PHONE_DISPLAY, useCourseList } from '../api/courseList.js'
+import { COURSE_TYPES, courseTypeFromPath, courseTypePath, sameType } from '../data/courseTypes.js'
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
-// Fixed tabs. `type` is the exact API value; `label` is what visitors see.
-const TYPE_TABS = [
-  { type: 'All', label: 'All' },
-  { type: 'Fellowship', label: 'Fellowship' },
-  { type: 'Certificate', label: 'Certificate' },
-  { type: 'Pg Diploma', label: 'PG Diploma' },
-]
+// Fixed tabs: "All" plus one per course type.
+const TYPE_TABS = [{ type: 'All', label: 'All' }, ...COURSE_TYPES]
 const SEARCH_DEBOUNCE_MS = 180
-const sameType = (a = '', b = '') => a.trim().toLowerCase() === b.trim().toLowerCase()
+
+/** Old /courses?type=Fellowship links → the new path. Other query params (e.g. utm_*) are kept. */
+function oldTypeRedirect({ pathname, search, hash }) {
+  const params = new URLSearchParams(search)
+  const path = courseTypePath(params.get('type'))
+  if (path === '/courses' || courseTypeFromPath(pathname) !== 'All') return null
+  params.delete('type')
+  return { pathname: path, search: params.toString(), hash }
+}
 
 export default function Courses() {
   const { status, courses, error, retry } = useCourseList()
-  const [searchParams, setSearchParams] = useSearchParams()
-  // Active tab lives in the URL (?type=Fellowship), so the footer's "Courses types" links open the right tab.
-  const activeType = TYPE_TABS.find((t) => sameType(t.type, searchParams.get('type') ?? ''))?.type ?? 'All'
-  const setActiveType = (type) => setSearchParams(type === 'All' ? {} : { type }, { replace: true })
+  const location = useLocation()
+  const navigate = useNavigate()
+  // Active tab lives in the URL path (/courses/fellowships), so the footer's "Courses types" links open the right tab.
+  const activeType = courseTypeFromPath(location.pathname)
+  const setActiveType = (type) => navigate(courseTypePath(type), { replace: true, state: { fromTab: true } })
 
   const [query, setQuery] = useState('')
   const [debouncedQuery, setDebouncedQuery] = useState('')
@@ -31,6 +36,14 @@ export default function Courses() {
     const id = setTimeout(() => setDebouncedQuery(query.trim()), SEARCH_DEBOUNCE_MS)
     return () => clearTimeout(id)
   }, [query])
+
+  // Arriving by a link (not a tab click) starts with an empty search, so old text can't hide the results.
+  const { key, state } = location
+  useEffect(() => {
+    if (state?.fromTab) return
+    setQuery('')
+    setDebouncedQuery('')
+  }, [key, state])
 
   // Tab counts are per type over the whole list (not narrowed by the search).
   const typeCounts = useMemo(() => {
@@ -57,6 +70,9 @@ export default function Courses() {
     setActiveType('All')
   }
   const activeLabel = TYPE_TABS.find((t) => t.type === activeType)?.label
+
+  const redirectTo = oldTypeRedirect(location)
+  if (redirectTo) return <Navigate to={redirectTo} replace />
 
   return (
     <>
