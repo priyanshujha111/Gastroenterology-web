@@ -23,6 +23,25 @@ Small Express API that receives the enquiry form from **gastroenterologynow.onli
 }
 ```
 
+### Promo codes (optional `campaign` field)
+
+Add `"campaign": "christmas_offer_2026"` (up to 64 characters) to the same body, and the API also:
+
+- creates a unique code such as `NEURO-XMAS-7F3K2` and saves it with the campaign on the lead's row,
+- returns it: `{ "success": true, "promoCode": "NEURO-XMAS-7F3K2" }`,
+- emails the code to the lead. If that email fails, the error is logged and the code is still returned.
+
+Without `campaign` (or if it is blank), nothing changes: no code and no second email.
+
+An existing database needs `db/migrations/001_add_promo_code_and_campaign.sql` **before** this version of `server.js` is deployed:
+
+```bash
+mysql -h 127.0.0.1 -u gastro_leads -p gastro_leads < db/migrations/001_add_promo_code_and_campaign.sql
+pm2 restart gastro-enquiry-api
+```
+
+### Responses
+
 It responds with `{ "success": true }`. If validation fails, it responds with `400 { "success": false, "error": "...", "errors": [...] }`.
 
 ---
@@ -86,6 +105,10 @@ mysql -h 127.0.0.1 -u gastro_leads -p gastro_leads -e "DESCRIBE leads;"
 You can run `schema.sql` again safely, because it only creates the table if it doesn't already exist.
 
 ## 3. Fill in `.env`
+
+All credentials (database, SMTP, admin key) live in `backend/.env`, which `server.js` loads with dotenv. Never put them in `notes.txt`, this README or any other file.
+
+`.env` is in `.gitignore`, so `git pull` does not bring it. **Create it by hand on every machine that runs this project** (your laptop and the VPS), each with its own values. Without it the server stops at startup and lists the missing variables. Run the commands below in the `backend` folder:
 
 ```bash
 cp .env.example .env

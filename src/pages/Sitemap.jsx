@@ -24,9 +24,9 @@ const staticGroups = [
   {
     title: 'Course types',
     links: [
-      { to: '/courses?type=Certificate', label: 'Certificate courses' },
-      { to: '/courses?type=Fellowship', label: 'Fellowship' },
-      { to: '/courses?type=Pg Diploma', label: 'PG Diploma' },
+      { to: '/courses/certificates', label: 'Certificate courses' },
+      { to: '/courses/fellowships', label: 'Fellowship' },
+      { to: '/courses/pg-diplomas', label: 'PG Diploma' },
     ],
   },
   {

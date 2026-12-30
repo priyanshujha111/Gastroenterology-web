@@ -1,7 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SectionHeading from './SectionHeading.jsx'
 import Reveal from './Reveal.jsx'
-import HospitalLogo from './HospitalLogo.jsx'
 import { useHospitals } from '../api/hospitals.js'
 
 /**
@@ -11,6 +11,10 @@ import { useHospitals } from '../api/hospitals.js'
  *   The second copy is aria-hidden; screen readers get the list once.
  * - Speed scales with the number of hospitals (about 4s per pill), pauses on hover/focus.
  * - prefers-reduced-motion: no animation, the strip scrolls sideways by hand instead.
+ * - No fade, mask or blur at the edges: a card there is simply cut off by the screen edge.
+ * - Compact cards, the same sizes on every MGA specialty site: 12px corners, 8px padding round the
+ *   logo (10px on phones), 12px between logo and name, an 80×40 logo box (68×32 logo area inside),
+ *   8px between cards.
  * - Loading: skeleton pills. Error or empty list: the section is not rendered.
  */
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
@@ -26,16 +30,43 @@ const marqueeCss = `
 }
 `
 
+const logoBoxClass = 'grid h-10 w-20 shrink-0 place-items-center overflow-hidden rounded-[8px] px-1.5 py-1'
+
+// The hospital's logo, or its first letter in a tinted box when there is no logo or it fails to
+// load. (The /hospitals page keeps its own HospitalLogo with initials.)
+function HospitalLogoBox({ hospital }) {
+  const [failed, setFailed] = useState(false)
+  const showLogo = hospital.logo && !failed
+
+  return (
+    <span className={`${logoBoxClass} ${showLogo ? 'bg-white ring-1 ring-primary/10' : 'bg-primary/10'}`}>
+      {showLogo ? (
+        <img
+          src={hospital.logo}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          onError={() => setFailed(true)}
+          className="max-h-8 max-w-[68px] object-contain"
+        />
+      ) : (
+        <span aria-hidden="true" className="font-display text-base font-bold text-primary-dark">
+          {hospital.name.charAt(0).toUpperCase()}
+        </span>
+      )}
+    </span>
+  )
+}
+
 function HospitalPill({ hospital, hidden }) {
   return (
     <li
       aria-hidden={hidden || undefined}
-      className="mx-2 flex shrink-0 items-center gap-3 rounded-full bg-white py-1.5 pr-5 pl-1.5 sm:mx-2.5 sm:gap-4 sm:py-2 sm:pr-7 sm:pl-2 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg hover:ring-primary/30 md:mx-3"
+      className="mx-1 flex shrink-0 items-center gap-3 rounded-[12px] bg-white py-2.5 pr-4 pl-2.5 sm:py-2 sm:pl-2 shadow-soft ring-1 ring-primary/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-soft-lg hover:ring-primary/30"
     >
-      <span className="flex h-10 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1.5 sm:h-12 sm:w-20 ring-1 ring-primary/10">
-        <HospitalLogo hospital={hospital} decorative initialsClassName="text-sm" />
-      </span>
-      <span className="font-display text-base font-medium whitespace-nowrap text-secondary md:text-lg">{hospital.name}</span>
+      <HospitalLogoBox hospital={hospital} />
+      <span className="font-display text-[14.5px] font-medium whitespace-nowrap text-secondary lg:text-[15.5px]">{hospital.name}</span>
     </li>
   )
 }
@@ -68,11 +99,11 @@ export default function HospitalNetwork() {
         />
       </Reveal>
 
-      <div className="hospital-marquee mt-8 overflow-hidden py-3 sm:mt-10 mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] md:mt-12">
+      <div className="hospital-marquee mt-8 overflow-hidden py-3 sm:mt-10 md:mt-12">
         {status === 'loading' ? (
           <ul aria-busy="true" aria-label="Loading hospitals" className="flex w-max">
             {Array.from({ length: 6 }, (_, i) => (
-              <li key={i} className="mx-2.5 h-16 w-72 shrink-0 animate-pulse rounded-full bg-white/70 shadow-soft md:mx-3" />
+              <li key={i} className="mx-1 h-[62px] w-72 shrink-0 animate-pulse rounded-[12px] bg-white/70 shadow-soft sm:h-[58px]" />
             ))}
           </ul>
         ) : (
